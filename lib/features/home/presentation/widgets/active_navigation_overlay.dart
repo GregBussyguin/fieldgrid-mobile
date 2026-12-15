@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:fieldgrid_mobile/features/home/domain/entities/route_details_entity.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/helpers/route_formatting_utils.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/widgets/turn_by_turn_directions_bottom_sheet.dart';
@@ -20,7 +20,7 @@ class ActiveNavigationOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
     final steps = routeDetails.steps;
 
     final currentStep = (steps.isNotEmpty && currentStepIndex < steps.length)
@@ -63,14 +63,14 @@ class ActiveNavigationOverlay extends StatelessWidget {
             },
             child: Container(
               margin: const EdgeInsets.symmetric(
-                horizontal: CopelSpacings.spacingMd,
-                vertical: CopelSpacings.spacingSm,
+                horizontal: FieldSpacings.spacingMd,
+                vertical: FieldSpacings.spacingSm,
               ),
-              padding: const EdgeInsets.all(CopelSpacings.spacingMd),
+              padding: const EdgeInsets.all(FieldSpacings.spacingMd),
               decoration: BoxDecoration(
                 color: colors.primaryAction,
                 borderRadius: BorderRadius.circular(
-                  CopelBorderRadius.borderRadiusMd,
+                  FieldBorderRadius.borderRadiusMd,
                 ),
                 boxShadow: const [
                   BoxShadow(
@@ -83,7 +83,7 @@ class ActiveNavigationOverlay extends StatelessWidget {
               child: Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(CopelSpacings.spacingSm),
+                    padding: const EdgeInsets.all(FieldSpacings.spacingSm),
                     decoration: const BoxDecoration(
                       color: Colors.white24,
                       shape: BoxShape.circle,
@@ -94,19 +94,19 @@ class ActiveNavigationOverlay extends StatelessWidget {
                       size: 32,
                     ),
                   ),
-                  const SizedBox(width: CopelSpacings.spacingMd),
+                  const SizedBox(width: FieldSpacings.spacingMd),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (stepDistanceText.isNotEmpty)
-                          CopelText.bodyBoldLg(
+                          FieldText.bodyBoldLg(
                             text: 'Em $stepDistanceText',
                             context: context,
                             color: Colors.white,
                           ),
-                        CopelText.bodyMediumMd(
+                        FieldText.bodyMediumMd(
                           text: streetName,
                           context: context,
                           color: Colors.white.withValues(alpha: 0.9),
@@ -140,14 +140,14 @@ class ActiveNavigationOverlay extends StatelessWidget {
           // Bottom Navigation Progress Card
           Container(
             margin: const EdgeInsets.symmetric(
-              horizontal: CopelSpacings.spacingMd,
-              vertical: CopelSpacings.spacingSm,
+              horizontal: FieldSpacings.spacingMd,
+              vertical: FieldSpacings.spacingSm,
             ),
-            padding: const EdgeInsets.all(CopelSpacings.spacingMd),
+            padding: const EdgeInsets.all(FieldSpacings.spacingMd),
             decoration: BoxDecoration(
               color: colors.pageSurface,
               borderRadius: BorderRadius.circular(
-                CopelBorderRadius.borderRadiusMd,
+                FieldBorderRadius.borderRadiusMd,
               ),
               boxShadow: const [
                 BoxShadow(
@@ -164,13 +164,13 @@ class ActiveNavigationOverlay extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      CopelText.bodyBoldLg(
+                      FieldText.bodyBoldLg(
                         text: '$totalTimeText • $totalDistText',
                         context: context,
                         color: colors.textPrimary,
                       ),
-                      const SizedBox(height: CopelSpacings.spacing2xs),
-                      CopelText.bodyRegularSm(
+                      const SizedBox(height: FieldSpacings.spacing2xs),
+                      FieldText.bodyRegularSm(
                         text: destinationTitle.isNotEmpty
                             ? 'Destino: $destinationTitle'
                             : 'Navegando até o destino',
@@ -180,7 +180,7 @@ class ActiveNavigationOverlay extends StatelessWidget {
                     ],
                   ),
                 ),
-                CopelButtons.secondary(
+                FieldButtons.secondary(
                   label: 'Sair',
                   onPressed: onStopNavigation,
                 ),

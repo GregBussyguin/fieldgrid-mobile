@@ -1,6 +1,9 @@
+import 'package:flutter/material.dart';
 import 'field_colors.dart';
 
-abstract class FieldTheme {
-  static FieldColors get light => FieldColors.light;
-  static FieldColors get dark => FieldColors.dark;
+class FieldTheme {
+  static final ThemeExtension<FieldColors> light = FieldColors.light;
+  static final ThemeExtension<FieldColors> dark = FieldColors.dark;
 }
+
+typedef CopelTheme = FieldTheme;

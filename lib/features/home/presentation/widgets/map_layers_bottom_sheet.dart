@@ -24,11 +24,11 @@ class MapLayersBottomSheet extends ConsumerWidget {
     final notifier = ref.read(mapsViewModelProvider.notifier);
 
     return Container(
-      padding: const EdgeInsets.all(CopelSpacings.spacingLg),
+      padding: const EdgeInsets.all(FieldSpacings.spacingLg),
       decoration: BoxDecoration(
-        color: context.copelColors.pageSurface,
+        color: context.fieldColors.pageSurface,
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(CopelBorderRadius.borderRadiusMd),
+          top: Radius.circular(FieldBorderRadius.borderRadiusMd),
         ),
       ),
       child: Column(
@@ -39,9 +39,9 @@ class MapLayersBottomSheet extends ConsumerWidget {
           _LayerSwitchTile(
             title: HomeStrings.layerSubestacoesTitle,
             subtitle: HomeStrings.layerSubestacoesSubtitle,
-            icon: CopelIconsSvg.caminhaoServicoTecnico(
+            icon: FieldIconsSvg.caminhaoServicoTecnico(
               color: context.assetSubestacaoColor,
-              size: CopelSizes.sizeLg,
+              size: FieldSizes.sizeLg,
             ),
             value: showSubestations,
             onChanged: (_) => notifier.toggleSubestations(),
@@ -51,9 +51,9 @@ class MapLayersBottomSheet extends ConsumerWidget {
           _LayerSwitchTile(
             title: HomeStrings.layerChavesTitle,
             subtitle: HomeStrings.layerChavesSubtitle,
-            icon: CopelIconsSvg.toolFerramentaFixConsertarReparo(
+            icon: FieldIconsSvg.toolFerramentaFixConsertarReparo(
               color: context.assetChaveColor,
-              size: CopelSizes.sizeLg,
+              size: FieldSizes.sizeLg,
             ),
             value: showChaves,
             onChanged: (_) => notifier.toggleChaves(),
@@ -63,9 +63,9 @@ class MapLayersBottomSheet extends ConsumerWidget {
           _LayerSwitchTile(
             title: HomeStrings.layerTransformadoresTitle,
             subtitle: HomeStrings.layerTransformadoresSubtitle,
-            icon: CopelIconsSvg.loopRefresh(
+            icon: FieldIconsSvg.loopRefresh(
               color: context.assetTransformadorColor,
-              size: CopelSizes.sizeLg,
+              size: FieldSizes.sizeLg,
             ),
             value: showTransformadores,
             onChanged: (_) => notifier.toggleTransformadores(),
@@ -75,15 +75,15 @@ class MapLayersBottomSheet extends ConsumerWidget {
           _LayerSwitchTile(
             title: HomeStrings.layerPostesTitle,
             subtitle: HomeStrings.layerPostesSubtitle,
-            icon: CopelIconsSvg.posteLuzIluminacaoPublica(
+            icon: FieldIconsSvg.posteLuzIluminacaoPublica(
               color: context.assetPosteColor,
-              size: CopelSizes.sizeLg,
+              size: FieldSizes.sizeLg,
             ),
             value: showPostes,
             onChanged: (_) => notifier.togglePostes(),
           ),
 
-          const SizedBox(height: CopelSpacings.spacingMd),
+          const SizedBox(height: FieldSpacings.spacingMd),
         ],
       ),
     );
@@ -108,33 +108,33 @@ class _LayerSwitchTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: CopelSpacings.spacingXs),
+      padding: const EdgeInsets.symmetric(vertical: FieldSpacings.spacingXs),
       child: Row(
         children: [
           SizedBox(
-            width: CopelSizes.sizeLg,
-            height: CopelSizes.sizeLg,
+            width: FieldSizes.sizeLg,
+            height: FieldSizes.sizeLg,
             child: icon,
           ),
-          const SizedBox(width: CopelSpacings.spacingSm),
+          const SizedBox(width: FieldSpacings.spacingSm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CopelText.bodyBoldMd(
+                FieldText.bodyBoldMd(
                   text: title,
                   context: context,
-                  color: context.copelColors.textPrimary,
+                  color: context.fieldColors.textPrimary,
                 ),
-                CopelText.bodyRegularSm(
+                FieldText.bodyRegularSm(
                   text: subtitle,
                   context: context,
-                  color: context.copelColors.textTertiary,
+                  color: context.fieldColors.textTertiary,
                 ),
               ],
             ),
           ),
-          CopelSwitch.medium(value: value, onChanged: onChanged),
+          FieldSwitch.medium(value: value, onChanged: onChanged),
         ],
       ),
     );

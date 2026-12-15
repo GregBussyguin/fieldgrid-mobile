@@ -40,18 +40,26 @@ O projeto adota uma arquitetura baseada no padrão **Clean Architecture + Featur
 
 ```text
 fieldgrid-mobile/
-├── assets/                  # MBTiles e bases SQLite embarcadas
+├── assets/                  # MBTiles e bases SQLite embarcadas (datasets sintéticos)
 ├── packages/
-│   ├── field_ds/            # Design System desacoplado com tokens e componentes
-│   └── copel_ds/            # Camada de compatibilidade local para tokens
+│   └── field_ds/            # Design System desacoplado com tokens, componentes e ícones
 ├── lib/
 │   ├── app/                 # Configurações globais, tema e AppRouter
 │   ├── core/                # Rede (Dio), armazenamento, utils e extensões
 │   └── features/
-│       ├── auth/            # Autenticação, splash e controle de sessão
+│       ├── auth/            # Autenticação offline/mock e controle de sessão
 │       └── home/            # Visualizador GIS, camadas, roteamento e modais
 └── test/                    # Testes de unidade e widgets
 ```
+
+---
+
+## 🔒 Dados Sintéticos e Demonstração
+
+Por questões de conformidade, privacidade e confidencialidade técnica:
+- **Rede Espacial Sintética:** Os nós geográficos, alimentadores, postes, chaves e transformadores contidos em `assets/` e no arquivo vetorial `geofield_assets.mbtiles` são gerados **sinteticamente** para demonstração de performance e renderização volumétrica.
+- **Autenticação Mockada:** O serviço de autenticação opera em modo mock seguro offline, simulando a troca de tokens JWT e perfis operacionais (`FIELD_ENGINEER`).
+- **Design System Independente:** A camada visual é 100% suportada pelo pacote modular `field_ds`.
 
 ---
 

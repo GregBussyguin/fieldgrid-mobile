@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/constants/home_strings.dart';
 
 class MapLoadingOverlay extends StatelessWidget {
@@ -8,17 +8,17 @@ class MapLoadingOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      bottom: CopelSpacings.spacingLg,
-      left: CopelSpacings.spacingSm,
+      bottom: FieldSpacings.spacingLg,
+      left: FieldSpacings.spacingSm,
       child: Card(
-        elevation: CopelSpacings.spacing2xs,
+        elevation: FieldSpacings.spacing2xs,
         child: Padding(
-          padding: const EdgeInsets.all(CopelSpacings.spacingXs),
+          padding: const EdgeInsets.all(FieldSpacings.spacingXs),
           child: Row(
             children: [
-              CopelSpinner.small(),
-              const SizedBox(width: CopelSpacings.spacingXs),
-              CopelText.bodyRegularSm(
+              FieldSpinner.small(),
+              const SizedBox(width: FieldSpacings.spacingXs),
+              FieldText.bodyRegularSm(
                 text: HomeStrings.loadingAssets,
                 context: context,
               ),

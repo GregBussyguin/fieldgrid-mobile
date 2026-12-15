@@ -21,7 +21,7 @@ class SubestacaoModel {
       nome: map['nome']?.toString() ?? 'Subestação',
       latitude: (map['latitude'] as num).toDouble(),
       longitude: (map['longitude'] as num).toDouble(),
-      operador: map['operador']?.toString() ?? 'Copel',
+      operador: map['operador']?.toString() ?? 'FieldGrid',
       tensao: map['tensao']?.toString() ?? '',
     );
   }

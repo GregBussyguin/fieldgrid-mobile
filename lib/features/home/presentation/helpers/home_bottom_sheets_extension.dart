@@ -149,16 +149,16 @@ extension HomeBottomSheetsContextX on BuildContext {
     VoidCallback? onCancel,
   }) {
     bool navigationStarted = false;
-    final colors = copelColors;
+    final colors = fieldColors;
 
     GeofieldModalBottomSheet.show(
       context: this,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-          CopelSpacings.spacingLg,
-          CopelSpacings.spacingMd,
-          CopelSpacings.spacingLg,
-          CopelSpacings.spacingLg,
+          FieldSpacings.spacingLg,
+          FieldSpacings.spacingMd,
+          FieldSpacings.spacingLg,
+          FieldSpacings.spacingLg,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -170,20 +170,20 @@ extension HomeBottomSheetsContextX on BuildContext {
                 Icon(
                   Icons.place_rounded,
                   color: colors.primaryAction,
-                  size: CopelSizes.sizeLg,
+                  size: FieldSizes.sizeLg,
                 ),
-                const SizedBox(width: CopelSpacings.spacingSm),
+                const SizedBox(width: FieldSpacings.spacingSm),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CopelText.bodyBoldMd(
+                      FieldText.bodyBoldMd(
                         text: assetTitle,
                         context: this,
                         color: colors.textPrimary,
                       ),
-                      const SizedBox(height: CopelSpacings.spacing3xs),
-                      CopelText.bodyRegularSm(
+                      const SizedBox(height: FieldSpacings.spacing3xs),
+                      FieldText.bodyRegularSm(
                         text: 'Destino selecionado',
                         context: this,
                         color: colors.textSecondary,
@@ -193,10 +193,10 @@ extension HomeBottomSheetsContextX on BuildContext {
                 ),
               ],
             ),
-            const SizedBox(height: CopelSpacings.spacingLg),
+            const SizedBox(height: FieldSpacings.spacingLg),
             SizedBox(
               width: double.infinity,
-              child: CopelButtons.primary(
+              child: FieldButtons.primary(
                 label: HomeStrings.startNavigation,
                 onPressed: () {
                   navigationStarted = true;

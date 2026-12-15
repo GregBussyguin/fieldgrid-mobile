@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import '../theme/geofield_asset_colors.dart';
 
 /// Painel de planejamento de rota multipontos no estilo Google Maps.
@@ -30,16 +30,16 @@ class GeofieldRoutePlannerPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
     final count = routeControllers.length;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeInOut,
-      padding: const EdgeInsets.all(CopelSpacings.spacingMd),
+      padding: const EdgeInsets.all(FieldSpacings.spacingMd),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusMd),
+        borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusMd),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.12),
@@ -60,8 +60,8 @@ class GeofieldRoutePlannerPanel extends StatelessWidget {
                 color: colors.primaryAction,
                 size: 20,
               ),
-              const SizedBox(width: CopelSpacings.spacingXs),
-              CopelText.bodySemiBoldSm(
+              const SizedBox(width: FieldSpacings.spacingXs),
+              FieldText.bodySemiBoldSm(
                 text: 'Traçar Rota',
                 context: context,
                 color: colors.textPrimary,
@@ -83,7 +83,7 @@ class GeofieldRoutePlannerPanel extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: CopelSpacings.spacing2xs),
+          const SizedBox(height: FieldSpacings.spacing2xs),
 
           // Lista de Campos com Conector Visual perfeitamente alinhado por linha
           ConstrainedBox(
@@ -185,7 +185,7 @@ class GeofieldRoutePlannerPanel extends StatelessWidget {
                                 onFieldTapped(index);
                               }
                             },
-                            child: CopelTextField.regular(
+                            child: FieldTextField.regular(
                               label: '',
                               controller: routeControllers[index],
                               placeholder: placeholder,
@@ -230,18 +230,18 @@ class GeofieldRoutePlannerPanel extends StatelessWidget {
               if (count < 8)
                 InkWell(
                   onTap: onAddWaypoint,
-                  borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadius2xs),
+                  borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadius2xs),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       vertical: 2.0,
-                      horizontal: CopelSpacings.spacing2xs,
+                      horizontal: FieldSpacings.spacing2xs,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.add, size: 16, color: colors.primaryAction),
                         const SizedBox(width: 4),
-                        CopelText.bodyRegularSm(
+                        FieldText.bodyRegularSm(
                           text: 'Adicionar parada',
                           context: context,
                           color: colors.primaryAction,
@@ -254,18 +254,18 @@ class GeofieldRoutePlannerPanel extends StatelessWidget {
                   routeControllers[0].text.trim() != 'Sua localização')
                 InkWell(
                   onTap: onResetOriginToGps,
-                  borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadius2xs),
+                  borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadius2xs),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       vertical: 2.0,
-                      horizontal: CopelSpacings.spacing2xs,
+                      horizontal: FieldSpacings.spacing2xs,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.gps_fixed, size: 14, color: colors.primaryAction),
                         const SizedBox(width: 4),
-                        CopelText.bodyRegularSm(
+                        FieldText.bodyRegularSm(
                           text: 'Usar Meu GPS',
                           context: context,
                           color: colors.primaryAction,
@@ -277,19 +277,19 @@ class GeofieldRoutePlannerPanel extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: CopelSpacings.spacingXs),
+          const SizedBox(height: FieldSpacings.spacingXs),
 
           // Rodapé de Ações (Traçar Rota | Limpar)
           Row(
             children: [
               Expanded(
-                child: CopelButtons.primary(
+                child: FieldButtons.primary(
                   label: 'Traçar Rota',
                   onPressed: onTraceRoute,
                 ),
               ),
-              const SizedBox(width: CopelSpacings.spacingXs),
-              CopelButtons.tertiary(
+              const SizedBox(width: FieldSpacings.spacingXs),
+              FieldButtons.tertiary(
                 label: 'Limpar',
                 onPressed: onClearRoute,
               ),

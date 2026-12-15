@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 
 class SideDockItem {
   final Widget icon;
@@ -38,15 +38,15 @@ class _FloatingSideDockState extends State<FloatingSideDock> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
     const borderRadius = BorderRadius.only(
-      topRight: Radius.circular(CopelBorderRadius.borderRadiusSm),
-      bottomRight: Radius.circular(CopelBorderRadius.borderRadiusSm),
+      topRight: Radius.circular(FieldBorderRadius.borderRadiusSm),
+      bottomRight: Radius.circular(FieldBorderRadius.borderRadiusSm),
     );
 
     return Positioned(
       top: widget.topOffset,
-      left: CopelDimens.dimension0,
+      left: FieldDimens.dimension0,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -54,17 +54,17 @@ class _FloatingSideDockState extends State<FloatingSideDock> {
           AnimatedContainer(
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeInOut,
-            width: _isExpanded ? 220.0 : CopelDimens.dimension0,
+            width: _isExpanded ? 220.0 : FieldDimens.dimension0,
             decoration: BoxDecoration(
               color: colors.pageSurface,
               borderRadius: borderRadius,
               boxShadow: [
                 BoxShadow(
                   color: colors.borderNeutral.withValues(alpha: 0.3),
-                  blurRadius: CopelDimens.dimension8,
+                  blurRadius: FieldDimens.dimension8,
                   offset: const Offset(
-                    CopelDimens.dimension2,
-                    CopelDimens.dimension2,
+                    FieldDimens.dimension2,
+                    FieldDimens.dimension2,
                   ),
                 ),
               ],
@@ -77,7 +77,7 @@ class _FloatingSideDockState extends State<FloatingSideDock> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const SizedBox(height: CopelSpacings.spacingXs),
+                    const SizedBox(height: FieldSpacings.spacingXs),
                     ...widget.items.map(
                       (item) => Material(
                         type: MaterialType.transparency,
@@ -88,19 +88,19 @@ class _FloatingSideDockState extends State<FloatingSideDock> {
                           },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: CopelSpacings.spacingSm,
-                              vertical: CopelSpacings.spacingXs,
+                              horizontal: FieldSpacings.spacingSm,
+                              vertical: FieldSpacings.spacingXs,
                             ),
                             child: Row(
                               children: [
                                 SizedBox(
-                                  width: CopelSizes.sizeLg,
-                                  height: CopelSizes.sizeLg,
+                                  width: FieldSizes.sizeLg,
+                                  height: FieldSizes.sizeLg,
                                   child: item.icon,
                                 ),
-                                const SizedBox(width: CopelSpacings.spacingSm),
+                                const SizedBox(width: FieldSpacings.spacingSm),
                                 Expanded(
-                                  child: CopelText.bodyMediumMd(
+                                  child: FieldText.bodyMediumMd(
                                     text: item.label,
                                     context: context,
                                     color: colors.textPrimary,
@@ -112,14 +112,14 @@ class _FloatingSideDockState extends State<FloatingSideDock> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: CopelSpacings.spacingXs),
+                    const SizedBox(height: FieldSpacings.spacingXs),
                   ],
                 ),
               ),
             ),
           ),
 
-          // 2. Botão de Pílula (Handle de Abrir/Fechar com Ícones SVG da Copel)
+          // 2. Botão de Pílula (Handle de Abrir/Fechar com Ícones SVG)
           Material(
             elevation: 4,
             borderRadius: borderRadius,
@@ -129,12 +129,12 @@ class _FloatingSideDockState extends State<FloatingSideDock> {
               borderRadius: borderRadius,
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  vertical: CopelSpacings.spacingSm,
-                  horizontal: CopelSpacings.spacing2xs,
+                  vertical: FieldSpacings.spacingSm,
+                  horizontal: FieldSpacings.spacing2xs,
                 ),
                 child: _isExpanded
-                    ? CopelIconsSvg.caretEsquerda(color: colors.primaryAction)
-                    : CopelIconsSvg.caretDireita(color: colors.primaryAction),
+                    ? FieldIconsSvg.caretEsquerda(color: colors.primaryAction)
+                    : FieldIconsSvg.caretDireita(color: colors.primaryAction),
               ),
             ),
           ),

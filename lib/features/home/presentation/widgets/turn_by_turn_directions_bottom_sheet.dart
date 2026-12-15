@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:fieldgrid_mobile/features/home/domain/entities/route_details_entity.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/helpers/route_formatting_utils.dart';
 
@@ -15,7 +15,7 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     return Container(
       constraints: BoxConstraints(
@@ -24,7 +24,7 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.pageSurface,
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(CopelBorderRadius.borderRadiusMd),
+          top: Radius.circular(FieldBorderRadius.borderRadiusMd),
         ),
       ),
       child: SafeArea(
@@ -32,7 +32,7 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SizedBox(height: CopelSpacings.spacingSm),
+            const SizedBox(height: FieldSpacings.spacingSm),
             // Drag handle
             Container(
               width: 40,
@@ -42,12 +42,12 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            const SizedBox(height: CopelSpacings.spacingSm),
+            const SizedBox(height: FieldSpacings.spacingSm),
 
             // Header
             Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: CopelSpacings.spacingMd,
+                horizontal: FieldSpacings.spacingMd,
               ),
               child: Row(
                 children: [
@@ -55,9 +55,9 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
                     Icons.alt_route_rounded,
                     color: colors.primaryAction,
                   ),
-                  const SizedBox(width: CopelSpacings.spacingSm),
+                  const SizedBox(width: FieldSpacings.spacingSm),
                   Expanded(
-                    child: CopelText.bodyBoldLg(
+                    child: FieldText.bodyBoldLg(
                       text: 'Instruções do Percurso',
                       context: context,
                       color: colors.textPrimary,
@@ -78,8 +78,8 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
             // List of steps
             if (steps.isEmpty)
               Padding(
-                padding: const EdgeInsets.all(CopelSpacings.spacingLg),
-                child: CopelText.bodyMediumMd(
+                padding: const EdgeInsets.all(FieldSpacings.spacingLg),
+                child: FieldText.bodyMediumMd(
                   text: 'Nenhuma instrução detalhada disponível para esta rota.',
                   context: context,
                   color: colors.textSecondary,
@@ -90,8 +90,8 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
                 child: ListView.separated(
                   shrinkWrap: true,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: CopelSpacings.spacingMd,
-                    vertical: CopelSpacings.spacingSm,
+                    horizontal: FieldSpacings.spacingMd,
+                    vertical: FieldSpacings.spacingSm,
                   ),
                   itemCount: steps.length,
                   separatorBuilder: (context, index) => const Divider(height: 1),
@@ -110,21 +110,21 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
 
                     return Container(
                       padding: const EdgeInsets.symmetric(
-                        vertical: CopelSpacings.spacingSm,
-                        horizontal: CopelSpacings.spacingXs,
+                        vertical: FieldSpacings.spacingSm,
+                        horizontal: FieldSpacings.spacingXs,
                       ),
                       decoration: BoxDecoration(
                         color: isCurrent
                             ? colors.primaryAction.withValues(alpha: 0.1)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(
-                          CopelBorderRadius.borderRadiusSm,
+                          FieldBorderRadius.borderRadiusSm,
                         ),
                       ),
                       child: Row(
                         children: [
                           Container(
-                            padding: const EdgeInsets.all(CopelSpacings.spacingXs),
+                            padding: const EdgeInsets.all(FieldSpacings.spacingXs),
                             decoration: BoxDecoration(
                               color: isCurrent
                                   ? colors.primaryAction
@@ -137,14 +137,14 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
                               size: 24,
                             ),
                           ),
-                          const SizedBox(width: CopelSpacings.spacingSm),
+                          const SizedBox(width: FieldSpacings.spacingSm),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
                                   children: [
-                                    CopelText.bodyBoldLg(
+                                    FieldText.bodyBoldLg(
                                       text: distanceText,
                                       context: context,
                                       color: isCurrent
@@ -152,17 +152,17 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
                                           : colors.textPrimary,
                                     ),
                                     if (isCurrent) ...[
-                                      const SizedBox(width: CopelSpacings.spacingXs),
+                                      const SizedBox(width: FieldSpacings.spacingXs),
                                       Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: CopelSpacings.spacing2xs,
+                                          horizontal: FieldSpacings.spacing2xs,
                                           vertical: 2,
                                         ),
                                         decoration: BoxDecoration(
                                           color: colors.primaryAction,
                                           borderRadius: BorderRadius.circular(4),
                                         ),
-                                        child: CopelText.bodyRegularSm(
+                                        child: FieldText.bodyRegularSm(
                                           text: 'Atual',
                                           context: context,
                                           color: Colors.white,
@@ -172,7 +172,7 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
                                   ],
                                 ),
                                 const SizedBox(height: 2),
-                                CopelText.bodyMediumMd(
+                                FieldText.bodyMediumMd(
                                   text: street,
                                   context: context,
                                   color: colors.textSecondary,
@@ -186,7 +186,7 @@ class TurnByTurnDirectionsBottomSheet extends StatelessWidget {
                   },
                 ),
               ),
-            const SizedBox(height: CopelSpacings.spacingSm),
+            const SizedBox(height: FieldSpacings.spacingSm),
           ],
         ),
       ),

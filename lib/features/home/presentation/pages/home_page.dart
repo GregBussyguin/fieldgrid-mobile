@@ -489,7 +489,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           .traceRouteToDestination(
             origin: _currentLocation,
             destination: LatLng(lat, lng),
-            routeColor: context.copelColors.brandSurface,
+            routeColor: context.fieldColors.brandSurface,
             destinationTitle: destinationTitle,
           );
 
@@ -639,9 +639,9 @@ class _HomePageState extends ConsumerState<HomePage> {
 
               if (!mapsState.isNavigating)
                 Positioned(
-                  top: MediaQuery.of(context).padding.top + CopelSpacings.spacingXs,
-                  left: CopelSpacings.spacingSm,
-                  right: CopelSpacings.spacingSm,
+                  top: MediaQuery.of(context).padding.top + FieldSpacings.spacingXs,
+                  left: FieldSpacings.spacingSm,
+                  right: FieldSpacings.spacingSm,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -726,8 +726,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                 Positioned(
                   bottom: mapsState.currentRouteDetails != null
                       ? 220
-                      : CopelSpacings.spacingLg,
-                  right: CopelSpacings.spacingSm,
+                      : FieldSpacings.spacingLg,
+                  right: FieldSpacings.spacingSm,
                   child: MapControlsWidget(
                     mapController: _mapController,
                     isRoutePlannerActive: _showRoutePlanner,

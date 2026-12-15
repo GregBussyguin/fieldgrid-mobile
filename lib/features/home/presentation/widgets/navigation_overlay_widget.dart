@@ -6,7 +6,7 @@ import 'package:fieldgrid_mobile/features/home/presentation/viewmodels/maps_view
 import 'package:fieldgrid_mobile/features/home/presentation/widgets/map_controls_widget.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/widgets/turn_by_turn_directions_bottom_sheet.dart';
 
-/// Overlay de navegação 3D/2D utilizando componentes do Geofield DS, Copel DS
+/// Overlay de navegação 3D/2D utilizando componentes do Geofield DS, Field DS
 /// e herdando os controles unificados do mapa (MapControlsWidget).
 class NavigationOverlayWidget extends ConsumerWidget {
   const NavigationOverlayWidget({super.key});
@@ -59,7 +59,7 @@ class NavigationOverlayWidget extends ConsumerWidget {
         children: [
           // 1. Card de Manobra Superior
           Positioned(
-            top: CopelSpacings.spacingSm,
+            top: FieldSpacings.spacingSm,
             left: 0,
             right: 0,
             child: GeofieldNavigationManeuverCard(
@@ -73,7 +73,7 @@ class NavigationOverlayWidget extends ConsumerWidget {
 
           // 2. Controles Herdados do Mapa (Herda MapControlsWidget)
           Positioned(
-            right: CopelSpacings.spacingSm,
+            right: FieldSpacings.spacingSm,
             bottom: 220,
             child: MapControlsWidget(
               mapController: mapsNotifier.mapController,

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 
 class GeofieldAssetTabItem {
   final String title;
@@ -42,18 +42,18 @@ class GeofieldMultiAssetModal extends StatelessWidget {
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: context.copelColors.borderLight,
+                  color: context.fieldColors.borderLight,
                   width: 1.0,
                 ),
               ),
             ),
             child: TabBar(
               isScrollable: items.length > 2,
-              labelColor: context.copelColors.primaryAction,
-              unselectedLabelColor: context.copelColors.textSecondary,
-              indicatorColor: context.copelColors.primaryAction,
+              labelColor: context.fieldColors.primaryAction,
+              unselectedLabelColor: context.fieldColors.textSecondary,
+              indicatorColor: context.fieldColors.primaryAction,
               indicatorWeight: 3.0,
-              padding: const EdgeInsets.symmetric(horizontal: CopelSpacings.spacingXs),
+              padding: const EdgeInsets.symmetric(horizontal: FieldSpacings.spacingXs),
               tabs: items.map((item) {
                 return Tab(
                   child: Row(
@@ -61,24 +61,24 @@ class GeofieldMultiAssetModal extends StatelessWidget {
                     children: [
                       if (item.badgeColor != null) ...[
                         Container(
-                          width: CopelSizes.size2xs,
-                          height: CopelSizes.size2xs,
+                          width: FieldSizes.size2xs,
+                          height: FieldSizes.size2xs,
                           decoration: BoxDecoration(
                             color: item.badgeColor,
                             shape: BoxShape.circle,
                           ),
                         ),
-                        const SizedBox(width: CopelSpacings.spacingXs),
+                        const SizedBox(width: FieldSpacings.spacingXs),
                       ],
                       if (item.icon != null) ...[
                         Icon(
                           item.icon,
-                          size: CopelSizes.sizeSm,
-                          color: context.copelColors.textPrimary,
+                          size: FieldSizes.sizeSm,
+                          color: context.fieldColors.textPrimary,
                         ),
-                        const SizedBox(width: CopelSpacings.spacingXs),
+                        const SizedBox(width: FieldSpacings.spacingXs),
                       ],
-                      CopelText.bodyMediumMd(
+                      FieldText.bodyMediumMd(
                         text: item.title,
                         context: context,
                       ),

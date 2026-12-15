@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:fieldgrid_mobile/features/home/data/models/alimentador_model.dart';
 import 'package:fieldgrid_mobile/features/home/data/models/uc_curitiba_model.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/constants/home_strings.dart';
@@ -21,12 +21,12 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: CopelSpacings.spacingMd,
-        vertical: CopelSpacings.spacingSm,
+        horizontal: FieldSpacings.spacingMd,
+        vertical: FieldSpacings.spacingSm,
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -38,14 +38,14 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                 Icon(
                   Icons.vertical_align_bottom_rounded,
                   color: const Color(0xFF15803D),
-                  size: CopelSizes.sizeLg,
+                  size: FieldSizes.sizeLg,
                 ),
-                const SizedBox(width: CopelSpacings.spacingSm),
+                const SizedBox(width: FieldSpacings.spacingSm),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CopelText.bodyBoldMd(
+                      FieldText.bodyBoldMd(
                         text: alimentador.tipoPonto.toLowerCase() == 'poste'
                             ? 'Poste ${alimentador.cod.isNotEmpty ? alimentador.cod : alimentador.id}'
                             : (alimentador.nomeAlimentador.isNotEmpty
@@ -54,7 +54,7 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                         context: context,
                         color: colors.textPrimary,
                       ),
-                      CopelText.bodyRegularSm(
+                      FieldText.bodyRegularSm(
                         text: 'Alimentador: ${alimentador.nomeAlimentador.isNotEmpty ? alimentador.nomeAlimentador : HomeStrings.notAvailable} | Cód: ${alimentador.cod.isNotEmpty ? alimentador.cod : HomeStrings.notAvailable}',
                         context: context,
                         color: colors.textTertiary,
@@ -65,15 +65,15 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: CopelSpacings.spacingMd),
+            const SizedBox(height: FieldSpacings.spacingMd),
             const Divider(),
-            const SizedBox(height: CopelSpacings.spacingXs),
+            const SizedBox(height: FieldSpacings.spacingXs),
 
             Container(
-              padding: const EdgeInsets.all(CopelSpacings.spacingSm),
+              padding: const EdgeInsets.all(FieldSpacings.spacingSm),
               decoration: BoxDecoration(
-                color: context.copelColors.lightBrandSurface,
-                borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadius2xs),
+                color: context.fieldColors.lightBrandSurface,
+                borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadius2xs),
                 border: Border.all(color: colors.borderLight),
               ),
               child: Column(
@@ -85,7 +85,7 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                     icon: Icons.fingerprint,
                   ),
                   if (alimentador.cod.isNotEmpty) ...[
-                    const SizedBox(height: CopelSpacings.spacing2xs),
+                    const SizedBox(height: FieldSpacings.spacing2xs),
                     _DetailRow(
                       label: HomeStrings.detailCode,
                       value: alimentador.cod,
@@ -93,7 +93,7 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                     ),
                   ],
                   if (alimentador.nomeAlimentador.isNotEmpty) ...[
-                    const SizedBox(height: CopelSpacings.spacing2xs),
+                    const SizedBox(height: FieldSpacings.spacing2xs),
                     _DetailRow(
                       label: HomeStrings.detailFeeder,
                       value: alimentador.nomeAlimentador,
@@ -101,7 +101,7 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                     ),
                   ],
                   if (alimentador.tipoPonto.isNotEmpty) ...[
-                    const SizedBox(height: CopelSpacings.spacing2xs),
+                    const SizedBox(height: FieldSpacings.spacing2xs),
                     _DetailRow(
                       label: HomeStrings.detailPointType,
                       value: alimentador.tipoPonto,
@@ -109,14 +109,14 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                     ),
                   ],
                   if (alimentador.paramPhone.isNotEmpty) ...[
-                    const SizedBox(height: CopelSpacings.spacing2xs),
+                    const SizedBox(height: FieldSpacings.spacing2xs),
                     _DetailRow(
                       label: HomeStrings.detailParameter,
                       value: alimentador.paramPhone,
                       icon: Icons.info_outline,
                     ),
                   ],
-                  const SizedBox(height: CopelSpacings.spacing2xs),
+                  const SizedBox(height: FieldSpacings.spacing2xs),
                   _DetailRow(
                     label: HomeStrings.detailCoordinates,
                     value: '${alimentador.latitude.toStringAsFixed(6)}, ${alimentador.longitude.toStringAsFixed(6)}',
@@ -126,7 +126,7 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: CopelSpacings.spacingMd),
+            const SizedBox(height: FieldSpacings.spacingMd),
 
             // SESSÃO DE UCS ALIMENTADAS
             Row(
@@ -136,20 +136,20 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                   color: Color(0xFF15803D),
                   size: 20,
                 ),
-                const SizedBox(width: CopelSpacings.spacingXs),
-                CopelText.bodyBoldMd(
+                const SizedBox(width: FieldSpacings.spacingXs),
+                FieldText.bodyBoldMd(
                   text: HomeStrings.fedUcsCount(ucsFed.length),
                   context: context,
                   color: colors.textPrimary,
                 ),
               ],
             ),
-            const SizedBox(height: CopelSpacings.spacingXs),
+            const SizedBox(height: FieldSpacings.spacingXs),
 
             if (ucsFed.isEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: CopelSpacings.spacingSm),
-                child: CopelText.bodyRegularSm(
+                padding: const EdgeInsets.symmetric(vertical: FieldSpacings.spacingSm),
+                child: FieldText.bodyRegularSm(
                   text: HomeStrings.detailNotMappedUcs,
                   context: context,
                   color: colors.textTertiary,
@@ -157,13 +157,13 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
               )
             else
               Material(
-                color: context.copelColors.pageSurface,
-                borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadius2xs),
+                color: context.fieldColors.pageSurface,
+                borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadius2xs),
                 clipBehavior: Clip.antiAlias,
                 child: Container(
                   constraints: const BoxConstraints(maxHeight: 220),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadius2xs),
+                    borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadius2xs),
                     border: Border.all(color: colors.borderLight),
                   ),
                   child: ListView.separated(
@@ -175,8 +175,8 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                     return ListTile(
                       dense: true,
                       contentPadding: const EdgeInsets.symmetric(
-                        horizontal: CopelSpacings.spacingSm,
-                        vertical: CopelSpacings.spacing2xs,
+                        horizontal: FieldSpacings.spacingSm,
+                        vertical: FieldSpacings.spacing2xs,
                       ),
                       leading: Icon(
                         uc.tipo?.toLowerCase() == 'residencial'
@@ -185,7 +185,7 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                         color: colors.primaryAction,
                         size: 20,
                       ),
-                      title: CopelText.bodySemiBoldSm(
+                      title: FieldText.bodySemiBoldSm(
                         text: HomeStrings.ucLabel(uc.isnUc),
                         context: context,
                         color: colors.textPrimary,
@@ -195,22 +195,22 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           if (uc.nomeCliente != null && uc.nomeCliente!.isNotEmpty) ...[
-                            CopelText.bodyMediumSm(
+                            FieldText.bodyMediumSm(
                               text: uc.nomeCliente!,
                               context: context,
                               color: colors.textPrimary,
                             ),
-                            const SizedBox(height: CopelSpacings.spacing3xs),
+                            const SizedBox(height: FieldSpacings.spacing3xs),
                           ],
                           if (uc.endereco != null && uc.endereco!.isNotEmpty) ...[
-                            CopelText.bodyRegularSm(
+                            FieldText.bodyRegularSm(
                               text: '${uc.endereco}${uc.bairro != null && uc.bairro!.isNotEmpty ? " - ${uc.bairro}" : ""}',
                               context: context,
                               color: colors.textSecondary,
                             ),
-                            const SizedBox(height: CopelSpacings.spacing3xs),
+                            const SizedBox(height: FieldSpacings.spacing3xs),
                           ],
-                          CopelText.bodyRegularSm(
+                          FieldText.bodyRegularSm(
                             text: 'Circuito: ${uc.codLocal ?? HomeStrings.notInformed} | Tipo: ${uc.tipo ?? HomeStrings.notInformed}${uc.regional != null ? " | Reg: ${uc.regional}" : ""}',
                             context: context,
                             color: colors.textTertiary,
@@ -220,7 +220,7 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                       trailing: Icon(
                         Icons.chevron_right_rounded,
                         color: colors.textTertiary,
-                        size: CopelSizes.sizeSm,
+                        size: FieldSizes.sizeSm,
                       ),
                       onTap: () {
                         Navigator.of(context).pop();
@@ -242,10 +242,10 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
             ),
 
             if (onNavigate != null) ...[
-              const SizedBox(height: CopelSpacings.spacingSm),
+              const SizedBox(height: FieldSpacings.spacingSm),
               SizedBox(
                 width: double.infinity,
-                child: CopelButtons.primary(
+                child: FieldButtons.primary(
                   label: HomeStrings.startNavigation,
                   onPressed: () {
                     Navigator.of(context).pop();
@@ -254,7 +254,7 @@ class AlimentadorDetailsBottomSheet extends StatelessWidget {
                 ),
               ),
             ],
-            const SizedBox(height: CopelSpacings.spacingMd),
+            const SizedBox(height: FieldSpacings.spacingMd),
           ],
         ),
       ),
@@ -275,18 +275,18 @@ class _DetailRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
     return Row(
       children: [
-        Icon(icon, size: CopelSizes.sizeXs, color: colors.textTertiary),
-        const SizedBox(width: CopelSpacings.spacing2xs),
-        CopelText.bodySemiBoldSm(
+        Icon(icon, size: FieldSizes.sizeXs, color: colors.textTertiary),
+        const SizedBox(width: FieldSpacings.spacing2xs),
+        FieldText.bodySemiBoldSm(
           text: '$label: ',
           context: context,
           color: colors.textSecondary,
         ),
         Expanded(
-          child: CopelText.bodyRegularSm(
+          child: FieldText.bodyRegularSm(
             text: value,
             context: context,
             color: colors.textPrimary,

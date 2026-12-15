@@ -240,7 +240,7 @@ class _MapSearchBarWidgetState extends ConsumerState<MapSearchBarWidget> {
       }
     });
 
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     if (widget.isRoutePlannerActive) {
       return GeofieldRoutePlannerPanel(
@@ -266,14 +266,14 @@ class _MapSearchBarWidgetState extends ConsumerState<MapSearchBarWidget> {
 
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadius2xs),
-      child: CopelTextField.regular(
+      borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadius2xs),
+      child: FieldTextField.regular(
         label: '',
         controller: widget.controller,
         placeholder: HomeStrings.searchPlaceholder,
         textInputAction: TextInputAction.search,
         onSubmitted: (_) => widget.onSearch(),
-        leftIcon: CopelIconsSvg.menuHamburguer(
+        leftIcon: FieldIconsSvg.menuHamburguer(
           color: colors.primaryAction,
         ),
         onLeftIconTap: widget.onMenuPressed,
@@ -290,7 +290,7 @@ class _MapSearchBarWidgetState extends ConsumerState<MapSearchBarWidget> {
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
             ),
-            const SizedBox(width: CopelSpacings.spacingXs),
+            const SizedBox(width: FieldSpacings.spacingXs),
             IconButton(
               icon: Icon(
                 Icons.search,

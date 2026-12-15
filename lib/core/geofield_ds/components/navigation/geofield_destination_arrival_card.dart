@@ -1,4 +1,4 @@
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:flutter/material.dart';
 
 /// Componente do Design System exibido ao atingir uma parada ou o destino final da rota.
@@ -18,20 +18,20 @@ class GeofieldDestinationArrivalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final copelColors = context.copelColors;
+    final fieldColors = context.fieldColors;
     final hasNext = nextDestinationName != null && nextDestinationName!.isNotEmpty;
 
     return Container(
       margin: const EdgeInsets.fromLTRB(
-        CopelSpacings.spacingMd,
+        FieldSpacings.spacingMd,
         0,
-        CopelSpacings.spacingMd,
-        CopelSpacings.spacingLg,
+        FieldSpacings.spacingMd,
+        FieldSpacings.spacingLg,
       ),
-      padding: const EdgeInsets.all(CopelSpacings.spacingLg),
+      padding: const EdgeInsets.all(FieldSpacings.spacingLg),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusMd),
+        borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusMd),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.12),
@@ -51,30 +51,30 @@ class GeofieldDestinationArrivalCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: copelColors.primaryAction.withValues(alpha: 0.15),
+                  color: fieldColors.primaryAction.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.check_circle_rounded,
-                  color: copelColors.primaryAction,
-                  size: CopelSizes.sizeLg,
+                  color: fieldColors.primaryAction,
+                  size: FieldSizes.sizeLg,
                 ),
               ),
-              const SizedBox(width: CopelSpacings.spacingSm),
+              const SizedBox(width: FieldSpacings.spacingSm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CopelText.bodyBoldLg(
+                    FieldText.bodyBoldLg(
                       text: hasNext ? 'Parada Alcançada!' : 'Destino Final Alcançado!',
                       context: context,
-                      color: copelColors.textPrimary,
+                      color: fieldColors.textPrimary,
                     ),
-                    const SizedBox(height: CopelSpacings.spacingXs),
-                    CopelText.bodyMediumMd(
+                    const SizedBox(height: FieldSpacings.spacingXs),
+                    FieldText.bodyMediumMd(
                       text: currentDestinationName ?? 'Destino',
                       context: context,
-                      color: copelColors.textSecondary,
+                      color: fieldColors.textSecondary,
                     ),
                   ],
                 ),
@@ -82,40 +82,40 @@ class GeofieldDestinationArrivalCard extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: CopelSpacings.spacingMd),
-          Divider(height: 1, color: copelColors.borderLight),
-          const SizedBox(height: CopelSpacings.spacingMd),
+          const SizedBox(height: FieldSpacings.spacingMd),
+          Divider(height: 1, color: fieldColors.borderLight),
+          const SizedBox(height: FieldSpacings.spacingMd),
 
           if (hasNext) ...[
             // Próxima parada pendente na sequência
             Container(
-              padding: const EdgeInsets.all(CopelSpacings.spacingSm),
+              padding: const EdgeInsets.all(FieldSpacings.spacingSm),
               decoration: BoxDecoration(
-                color: copelColors.borderLight.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusMd),
-                border: Border.all(color: copelColors.borderLight),
+                color: fieldColors.borderLight.withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusMd),
+                border: Border.all(color: fieldColors.borderLight),
               ),
               child: Row(
                 children: [
                   Icon(
                     Icons.flag_outlined,
-                    size: CopelSizes.sizeMd,
-                    color: copelColors.primaryAction,
+                    size: FieldSizes.sizeMd,
+                    color: fieldColors.primaryAction,
                   ),
-                  const SizedBox(width: CopelSpacings.spacingSm),
+                  const SizedBox(width: FieldSpacings.spacingSm),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CopelText.bodyRegularSm(
+                        FieldText.bodyRegularSm(
                           text: 'Próxima parada:',
                           context: context,
-                          color: copelColors.textSecondary,
+                          color: fieldColors.textSecondary,
                         ),
-                        CopelText.bodyBoldMd(
+                        FieldText.bodyBoldMd(
                           text: nextDestinationName!,
                           context: context,
-                          color: copelColors.textPrimary,
+                          color: fieldColors.textPrimary,
                         ),
                       ],
                     ),
@@ -123,33 +123,33 @@ class GeofieldDestinationArrivalCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: CopelSpacings.spacingMd),
+            const SizedBox(height: FieldSpacings.spacingMd),
 
             // Botão Principal: Iniciar rota da próxima etapa
-            CopelButtons.primary(
+            FieldButtons.primary(
               label: 'Iniciar rota até $nextDestinationName',
               onPressed: onStartNextRoute,
             ),
-            const SizedBox(height: CopelSpacings.spacingXs),
+            const SizedBox(height: FieldSpacings.spacingXs),
 
             // Botão Secundário: Encerrar Navegação
             TextButton(
               onPressed: onFinishNavigation,
-              child: CopelText.bodyBoldMd(
+              child: FieldText.bodyBoldMd(
                 text: 'Encerrar navegação agora',
                 context: context,
-                color: copelColors.textSecondary,
+                color: fieldColors.textSecondary,
               ),
             ),
           ] else ...[
             // Conclusão total do percurso
-            CopelText.bodyRegularSm(
+            FieldText.bodyRegularSm(
               text: 'Você concluiu todas as etapas planejadas deste trajeto com sucesso.',
               context: context,
-              color: copelColors.textSecondary,
+              color: fieldColors.textSecondary,
             ),
-            const SizedBox(height: CopelSpacings.spacingMd),
-            CopelButtons.primary(
+            const SizedBox(height: FieldSpacings.spacingMd),
+            FieldButtons.primary(
               label: 'Concluir navegação',
               onPressed: onFinishNavigation,
             ),

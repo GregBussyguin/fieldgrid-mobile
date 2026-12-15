@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:flutter/material.dart';
 
 /// Modal Bottom Sheet customizado do Geofield App.
@@ -37,7 +37,7 @@ class GeofieldModalBottomSheet extends StatelessWidget {
       isScrollControlled: isScrollControlled,
       isDismissible: isDismissible,
       enableDrag: enableDrag,
-      barrierColor: context.copelColors.pageSurface.withValues(alpha: 0.35),
+      barrierColor: context.fieldColors.pageSurface.withValues(alpha: 0.35),
       backgroundColor: Colors.transparent,
       builder: (context) => GeofieldModalBottomSheet(
         title: title,
@@ -58,10 +58,10 @@ class GeofieldModalBottomSheet extends StatelessWidget {
       type: MaterialType.transparency,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-          CopelSpacings.spacingMd,
+          FieldSpacings.spacingMd,
           0,
-          CopelSpacings.spacingMd,
-          CopelSpacings.spacingLg,
+          FieldSpacings.spacingMd,
+          FieldSpacings.spacingLg,
         ),
         child: ClipRRect(
           borderRadius: cardRadius,
@@ -69,7 +69,7 @@ class GeofieldModalBottomSheet extends StatelessWidget {
             filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: context.copelColors.pageSurface.withValues(alpha: 0.96),
+                color: context.fieldColors.pageSurface.withValues(alpha: 0.96),
                 borderRadius: cardRadius,
                 border: Border.all(
                   color: Colors.white.withValues(alpha: 0.35),
@@ -107,7 +107,7 @@ class GeofieldModalBottomSheet extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
-    final copelColors = context.copelColors;
+    final fieldColors = context.fieldColors;
     final hasTitle = title != null && title!.trim().isNotEmpty;
 
     return Column(
@@ -116,14 +116,14 @@ class GeofieldModalBottomSheet extends StatelessWidget {
         // Drag handle pill superior padronizado
         Padding(
           padding: const EdgeInsets.only(
-            top: CopelSpacings.spacingMd,
-            bottom: CopelSpacings.spacingSm,
+            top: FieldSpacings.spacingMd,
+            bottom: FieldSpacings.spacingSm,
           ),
           child: Container(
             width: 36,
             height: 4,
             decoration: BoxDecoration(
-              color: copelColors.borderLight,
+              color: fieldColors.borderLight,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -131,16 +131,16 @@ class GeofieldModalBottomSheet extends StatelessWidget {
         if (hasTitle || showCloseButton)
           Container(
             padding: const EdgeInsets.symmetric(
-              horizontal: CopelSpacings.spacingLg,
-              vertical: CopelSpacings.spacingSm,
+              horizontal: FieldSpacings.spacingLg,
+              vertical: FieldSpacings.spacingSm,
             ),
             child: Row(
               children: [
                 Expanded(
                   child: hasTitle
-                      ? CopelText.bodyBoldMd(
+                      ? FieldText.bodyBoldMd(
                           text: title!,
-                          color: copelColors.textPrimary,
+                          color: fieldColors.textPrimary,
                           context: context,
                         )
                       : const SizedBox.shrink(),
@@ -151,13 +151,13 @@ class GeofieldModalBottomSheet extends StatelessWidget {
                     shape: const CircleBorder(),
                     clipBehavior: Clip.antiAlias,
                     child: IconButton(
-                      icon: CopelIconsSvg.fecharX(
-                        color: copelColors.iconNeutralPrimary,
+                      icon: FieldIconsSvg.fecharX(
+                        color: fieldColors.iconNeutralPrimary,
                       ),
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(
-                        minWidth: CopelSpacings.spacing2xl,
-                        minHeight: CopelSpacings.spacing2xl,
+                        minWidth: FieldSpacings.spacing2xl,
+                        minHeight: FieldSpacings.spacing2xl,
                       ),
                       onPressed:
                           onClosePressed ?? () => Navigator.of(context).pop(),
@@ -167,7 +167,7 @@ class GeofieldModalBottomSheet extends StatelessWidget {
             ),
           )
         else
-          const SizedBox(height: CopelSpacings.spacing2xs),
+          const SizedBox(height: FieldSpacings.spacing2xs),
       ],
     );
   }

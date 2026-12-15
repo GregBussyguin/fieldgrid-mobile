@@ -1,4 +1,4 @@
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:flutter/material.dart';
 import 'package:fieldgrid_mobile/core/geofield_ds/geofield_ds.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/constants/home_strings.dart';
@@ -50,21 +50,21 @@ class MapControlsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         // Camadas do mapa
-        CopelButtons.iconPrimary(
+        FieldButtons.iconPrimary(
           icon: Icon(Icons.layers, color: colors.primaryAction),
           onPressed: () => _showLayersModal(context),
         ),
 
         // Modo 3D / Bússola
         if (onToggle3DNavigation != null) ...[
-          const SizedBox(height: CopelSpacings.spacingXs),
-          CopelButtons.iconPrimary(
+          const SizedBox(height: FieldSpacings.spacingXs),
+          FieldButtons.iconPrimary(
             icon: Icon(
               is3DMode ? Icons.threed_rotation : Icons.explore_outlined,
               color: is3DMode ? colors.primaryAction : colors.textSecondary,
@@ -75,8 +75,8 @@ class MapControlsWidget extends StatelessWidget {
 
         // Alternar Simulação (Mock) / GPS Real
         if (onToggleMockNavigation != null) ...[
-          const SizedBox(height: CopelSpacings.spacingXs),
-          CopelButtons.iconPrimary(
+          const SizedBox(height: FieldSpacings.spacingXs),
+          FieldButtons.iconPrimary(
             icon: Icon(
               isMockNavigationActive
                   ? Icons.alt_route_rounded
@@ -91,8 +91,8 @@ class MapControlsWidget extends StatelessWidget {
 
         // Centralizar / Rastrear Câmera
         if (onToggleTracking != null) ...[
-          const SizedBox(height: CopelSpacings.spacingXs),
-          CopelButtons.iconPrimary(
+          const SizedBox(height: FieldSpacings.spacingXs),
+          FieldButtons.iconPrimary(
             icon: Icon(
               isTracking ? Icons.navigation_rounded : Icons.my_location,
               color: isTracking ? colors.primaryAction : colors.textSecondary,
@@ -101,18 +101,18 @@ class MapControlsWidget extends StatelessWidget {
           ),
         ],
 
-        const SizedBox(height: CopelSpacings.spacingSm),
+        const SizedBox(height: FieldSpacings.spacingSm),
 
         // Zoom In (+)
-        CopelButtons.iconPrimary(
+        FieldButtons.iconPrimary(
           icon: Icon(Icons.add, color: colors.primaryAction),
           onPressed: () => _adjustZoom(true),
         ),
 
-        const SizedBox(height: CopelSpacings.spacingXs),
+        const SizedBox(height: FieldSpacings.spacingXs),
 
         // Zoom Out (-)
-        CopelButtons.iconPrimary(
+        FieldButtons.iconPrimary(
           icon: Icon(Icons.remove, color: colors.primaryAction),
           onPressed: () => _adjustZoom(false),
         ),

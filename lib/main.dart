@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'app/router/app_router.dart';
 
 void main() {
@@ -22,12 +22,12 @@ class MyApp extends ConsumerWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        extensions: [CopelTheme.light],
+        extensions: [FieldTheme.light],
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.light,
-        extensions: [CopelTheme.light],
+        extensions: [FieldTheme.light],
       ),
     );
   }

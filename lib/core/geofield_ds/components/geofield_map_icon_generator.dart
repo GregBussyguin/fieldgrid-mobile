@@ -243,7 +243,7 @@ abstract class GeofieldMapIconGenerator {
         canvas.drawPath(bolt, whiteFill);
         break;
 
-      case 'copel-truck':
+      case 'field-truck':
       case 'field-truck':
         // Veículo de Navegação de Campo (Visão Superior Canvas - Ciano Elétrico / Navy)
         const primaryColor = Color(0xFF0284C7); // Sky Blue / Cyan
@@ -300,10 +300,10 @@ abstract class GeofieldMapIconGenerator {
         );
         canvas.drawRRect(roofRect, roofPaint);
 
-        // Texto COPEL no Teto
+        // Texto GRID no Teto
         final textPainter = TextPainter(
           text: const TextSpan(
-            text: 'COPEL',
+            text: 'GRID',
             style: TextStyle(
               color: Color(0xFF0F172A),
               fontSize: 7.5,

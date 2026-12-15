@@ -133,7 +133,7 @@ class _MapMarkerLayerOverlayState extends ConsumerState<MapMarkerLayerOverlay> {
       'icon-capacitores': (GeofieldAssetColors.capacitor, 'capacitores'),
       'icon-search-highlight': (GeofieldAssetColors.chave, 'highlight'),
       'icon-pin-origin': (const Color(0xFF10B981), 'pin-origin'),
-      'icon-copel-truck': (const Color(0xFF0284C7), 'copel-truck'),
+      'icon-field-truck': (const Color(0xFF0284C7), 'field-truck'),
       'icon-field-truck': (const Color(0xFF0284C7), 'field-truck'),
       'icon-pin-destination': (GeofieldAssetColors.chave, 'pin-destination'),
       'icon-pin-waypoint': (const Color(0xFF0284C7), 'pin-waypoint'),
@@ -424,7 +424,7 @@ class _MapMarkerLayerOverlayState extends ConsumerState<MapMarkerLayerOverlay> {
         ),
       );
 
-      // 10e. Camada Própria do Carro de Navegação (Caminhonete Copel - Visível APENAS durante navegação)
+      // 10e. Camada Própria do Carro de Navegação (Caminhonete Operacional - Visível APENAS durante navegação)
       await _safeAddSource(controller, "car-source", state.carGeoJson);
       await _safeAddSymbolLayer(
         controller,
@@ -432,7 +432,7 @@ class _MapMarkerLayerOverlayState extends ConsumerState<MapMarkerLayerOverlay> {
         "car-layer",
         SymbolLayerProperties(
           visibility: state.isNavigating ? "visible" : "none",
-          iconImage: "icon-copel-truck",
+          iconImage: "icon-field-truck",
           iconSize: 1.15,
           iconAnchor: "center",
           iconAllowOverlap: true,
@@ -573,7 +573,7 @@ class _MapMarkerLayerOverlayState extends ConsumerState<MapMarkerLayerOverlay> {
             "car-layer",
             SymbolLayerProperties(
               visibility: carVis,
-              iconImage: "icon-copel-truck",
+              iconImage: "icon-field-truck",
               iconSize: 1.15,
               iconAnchor: "center",
               iconAllowOverlap: true,

@@ -6,13 +6,13 @@ class MapSideDockWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     return FloatingSideDock(
       topOffset: 120.0,
       items: [
         SideDockItem(
-          icon: CopelIconsSvg.pranchetaRelatorio(color: colors.primaryAction),
+          icon: FieldIconsSvg.pranchetaRelatorio(color: colors.primaryAction),
           label: 'NVT',
           onTap: () {
             ScaffoldMessenger.of(
@@ -21,7 +21,7 @@ class MapSideDockWidget extends StatelessWidget {
           },
         ),
         SideDockItem(
-          icon: CopelIconsSvg.loopRefresh(color: colors.primaryAction),
+          icon: FieldIconsSvg.loopRefresh(color: colors.primaryAction),
           label: 'PCM',
           onTap: () {
             ScaffoldMessenger.of(
@@ -30,7 +30,7 @@ class MapSideDockWidget extends StatelessWidget {
           },
         ),
         SideDockItem(
-          icon: CopelIconsSvg.toolFerramentaFixConsertarReparo(
+          icon: FieldIconsSvg.toolFerramentaFixConsertarReparo(
             color: colors.primaryAction,
           ),
           label: 'PBO',

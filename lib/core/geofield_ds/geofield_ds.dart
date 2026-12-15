@@ -1,6 +1,6 @@
 library;
 
-export 'package:copel_ds/copel_ds.dart';
+export 'package:field_ds/field_ds.dart';
 export 'theme/geofield_asset_colors.dart';
 export 'components/floating_side_dock.dart';
 export 'components/geofield_drawer.dart';

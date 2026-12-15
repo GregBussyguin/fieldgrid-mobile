@@ -18,47 +18,21 @@ class AuthDataSource {
     required String user,
     required String password,
   }) async {
-    try {
-      final response = await dio.post(
-        '/security/login/',
-        data: {'user': user, 'password': password},
-      );
-      return response.data;
-    } on DioException catch (e) {
-      String errorMsg = 'Falha de conexão com o servidor.';
+    // Autenticação mockada / esboço para portfólio público (não depende de VPN/rede corporativa)
+    await Future<void>.delayed(const Duration(milliseconds: 600));
 
-      switch (e.type) {
-        case DioExceptionType.connectionTimeout:
-          errorMsg = 'Tempo limite de conexão excedido. Verifique sua rede.';
-          break;
-        case DioExceptionType.sendTimeout:
-          errorMsg = 'Tempo limite no envio dos dados.';
-          break;
-        case DioExceptionType.receiveTimeout:
-          errorMsg = 'O servidor demorou muito para responder.';
-          break;
-        case DioExceptionType.badResponse:
-          final serverMessage =
-              e.response?.data?['message'] ?? e.response?.data?['error'];
-          errorMsg =
-              serverMessage ?? 'Erro no servidor (${e.response?.statusCode}).';
-          break;
-        case DioExceptionType.connectionError:
-        case DioExceptionType.unknown:
-          if (e.error.toString().contains('SocketException')) {
-            errorMsg =
-                'Não foi possível localizar o servidor. Verifique a VPN/Conexão.';
-          } else {
-            errorMsg = 'Falha de rede ou certificado: ${e.message}';
-          }
-          break;
-        default:
-          errorMsg = 'Erro inesperado na conexão.';
-      }
-
-      throw Exception(errorMsg);
-    } catch (e) {
-      throw Exception('Ocorreu um erro inesperado: $e');
+    if (password.isNotEmpty && user.isNotEmpty) {
+      return {
+        'name': user.toUpperCase(),
+        'roles': 'FIELD_ENGINEER',
+        'permissions': 'ALL_GRID_ACCESS',
+        'functionalities': 'GIS_VIEW,TELEMETRY_INSPECT,ROUTE_DISPATCH',
+        'userKey': 'USR-${user.hashCode.abs()}',
+        'accessToken': 'mock_fieldgrid_jwt_${DateTime.now().millisecondsSinceEpoch}',
+        'authorization': 'Bearer mock_fieldgrid_jwt_${DateTime.now().millisecondsSinceEpoch}',
+      };
     }
+
+    throw Exception('Credenciais inválidas. Informe usuário e senha.');
   }
 }

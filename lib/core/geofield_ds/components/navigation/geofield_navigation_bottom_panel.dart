@@ -1,4 +1,4 @@
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:flutter/material.dart';
 import '../../theme/geofield_asset_colors.dart';
 
@@ -24,24 +24,24 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final copelColors = context.copelColors;
+    final fieldColors = context.fieldColors;
 
     return Container(
       margin: const EdgeInsets.fromLTRB(
-        CopelSpacings.spacingMd,
+        FieldSpacings.spacingMd,
         0,
-        CopelSpacings.spacingMd,
-        CopelSpacings.spacingLg,
+        FieldSpacings.spacingMd,
+        FieldSpacings.spacingLg,
       ),
       padding: const EdgeInsets.fromLTRB(
-        CopelSpacings.spacingLg,
-        CopelSpacings.spacingXs,
-        CopelSpacings.spacingLg,
-        CopelSpacings.spacingMd,
+        FieldSpacings.spacingLg,
+        FieldSpacings.spacingXs,
+        FieldSpacings.spacingLg,
+        FieldSpacings.spacingMd,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusMd),
+        borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusMd),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.12),
@@ -57,10 +57,10 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
           Container(
             width: 36,
             height: 4,
-            margin: const EdgeInsets.only(bottom: CopelSpacings.spacingMd),
+            margin: const EdgeInsets.only(bottom: FieldSpacings.spacingMd),
             decoration: BoxDecoration(
-              color: copelColors.borderLight,
-              borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusSm),
+              color: fieldColors.borderLight,
+              borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusSm),
             ),
           ),
 
@@ -72,15 +72,15 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CopelText.bodyBoldLg(
+                    FieldText.bodyBoldLg(
                       text: timeRemaining,
                       context: context,
-                      color: copelColors.textPrimary,
+                      color: fieldColors.textPrimary,
                     ),
-                    CopelText.bodyRegularSm(
+                    FieldText.bodyRegularSm(
                       text: 'tempo restante',
                       context: context,
-                      color: copelColors.textSecondary,
+                      color: fieldColors.textSecondary,
                     ),
                   ],
                 ),
@@ -91,15 +91,15 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CopelText.bodyBoldLg(
+                    FieldText.bodyBoldLg(
                       text: eta ?? '--',
                       context: context,
-                      color: copelColors.textPrimary,
+                      color: fieldColors.textPrimary,
                     ),
-                    CopelText.bodyRegularSm(
+                    FieldText.bodyRegularSm(
                       text: 'chegada (ETA)',
                       context: context,
-                      color: copelColors.textSecondary,
+                      color: fieldColors.textSecondary,
                     ),
                   ],
                 ),
@@ -110,15 +110,15 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    CopelText.bodyBoldLg(
+                    FieldText.bodyBoldLg(
                       text: distanceRemaining,
                       context: context,
-                      color: copelColors.textPrimary,
+                      color: fieldColors.textPrimary,
                     ),
-                    CopelText.bodyRegularSm(
+                    FieldText.bodyRegularSm(
                       text: 'distância restante',
                       context: context,
-                      color: copelColors.textSecondary,
+                      color: fieldColors.textSecondary,
                     ),
                   ],
                 ),
@@ -126,9 +126,9 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: CopelSpacings.spacingMd),
-          Divider(height: 1, color: copelColors.borderLight),
-          const SizedBox(height: CopelSpacings.spacingSm),
+          const SizedBox(height: FieldSpacings.spacingMd),
+          Divider(height: 1, color: fieldColors.borderLight),
+          const SizedBox(height: FieldSpacings.spacingSm),
 
           // Linha Inferior (Abaixo do divisor): Tráfego à esquerda e Encerrar Navegação à direita
           Row(
@@ -138,10 +138,10 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CopelText.bodyRegularSm(
+                  FieldText.bodyRegularSm(
                     text: 'Tráfego ',
                     context: context,
-                    color: copelColors.textSecondary,
+                    color: fieldColors.textSecondary,
                   ),
                   const SizedBox(width: 4),
                   ...List.generate(4, (index) {
@@ -152,10 +152,10 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
                       height: 4,
                       decoration: BoxDecoration(
                         color: isActive
-                            ? copelColors.primaryAction
-                            : copelColors.borderLight,
+                            ? fieldColors.primaryAction
+                            : fieldColors.borderLight,
                         borderRadius: BorderRadius.circular(
-                          CopelBorderRadius.borderRadiusSm,
+                          FieldBorderRadius.borderRadiusSm,
                         ),
                       ),
                     );
@@ -172,7 +172,7 @@ class GeofieldNavigationBottomPanel extends StatelessWidget {
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: CopelText.bodySemiBoldSm(
+                  child: FieldText.bodySemiBoldSm(
                     text: 'Encerrar navegação',
                     context: context,
                     color: GeofieldAssetColors.chave,

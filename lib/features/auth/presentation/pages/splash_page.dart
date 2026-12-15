@@ -1,4 +1,4 @@
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,9 +27,9 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.copelColors.pageSurface,
+      backgroundColor: context.fieldColors.pageSurface,
       body: Center(
-        child: CopelSpinner.medium(),
+        child: FieldSpinner.medium(),
       ),
     );
   }

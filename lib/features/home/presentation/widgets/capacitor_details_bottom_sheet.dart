@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/constants/home_strings.dart';
 
 class CapacitorDetailsBottomSheet extends StatelessWidget {
@@ -14,7 +14,7 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
     final properties = capacitor['properties'] as Map<String, dynamic>? ?? {};
     final geometry = capacitor['geometry'] as Map<String, dynamic>? ?? {};
     final coordinates = (geometry['coordinates'] as List?) ?? [0.0, 0.0];
@@ -33,8 +33,8 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: CopelSpacings.spacingMd,
-        vertical: CopelSpacings.spacingSm,
+        horizontal: FieldSpacings.spacingMd,
+        vertical: FieldSpacings.spacingSm,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -44,7 +44,7 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(CopelSpacings.spacingXs),
+                padding: const EdgeInsets.all(FieldSpacings.spacingXs),
                 decoration: BoxDecoration(
                   color: colors.lightBrandSurface,
                   shape: BoxShape.circle,
@@ -52,20 +52,20 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
                 child: Icon(
                   Icons.my_location_rounded,
                   color: colors.primaryAction,
-                  size: CopelSizes.sizeLg,
+                  size: FieldSizes.sizeLg,
                 ),
               ),
-              const SizedBox(width: CopelSpacings.spacingSm),
+              const SizedBox(width: FieldSpacings.spacingSm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CopelText.bodyBoldMd(
+                    FieldText.bodyBoldMd(
                       text: HomeStrings.capacitorAssetTitle(name),
                       context: context,
                       color: colors.textPrimary,
                     ),
-                    CopelText.bodyRegularSm(
+                    FieldText.bodyRegularSm(
                       text: HomeStrings.nodeAssetIdLabel(nodeAssetId),
                       context: context,
                       color: colors.textTertiary,
@@ -75,16 +75,16 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
               ),
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: CopelSpacings.spacingXs,
-                  vertical: CopelSpacings.spacing2xs,
+                  horizontal: FieldSpacings.spacingXs,
+                  vertical: FieldSpacings.spacing2xs,
                 ),
                 decoration: BoxDecoration(
                   color: colors.lightBrandSurface,
                   borderRadius: BorderRadius.circular(
-                    CopelBorderRadius.borderRadius2xs,
+                    FieldBorderRadius.borderRadius2xs,
                   ),
                 ),
-                child: CopelText.bodyRegularSm(
+                child: FieldText.bodyRegularSm(
                   text: tipoBanco.toUpperCase(),
                   context: context,
                   color: colors.primaryAction,
@@ -93,17 +93,17 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: CopelSpacings.spacingMd),
+          const SizedBox(height: FieldSpacings.spacingMd),
           const Divider(),
-          const SizedBox(height: CopelSpacings.spacingXs),
+          const SizedBox(height: FieldSpacings.spacingXs),
 
           // Card de Informações Detalhadas do Ativo
           Container(
-            padding: const EdgeInsets.all(CopelSpacings.spacingSm),
+            padding: const EdgeInsets.all(FieldSpacings.spacingSm),
             decoration: BoxDecoration(
               color: colors.lightBrandSurface,
               borderRadius: BorderRadius.circular(
-                CopelBorderRadius.borderRadius2xs,
+                FieldBorderRadius.borderRadius2xs,
               ),
               border: Border.all(color: colors.borderLight),
             ),
@@ -114,43 +114,43 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.settings_input_component,
-                      size: CopelSizes.sizeSm,
+                      size: FieldSizes.sizeSm,
                       color: colors.primaryAction,
                     ),
-                    const SizedBox(width: CopelSpacings.spacing2xs),
-                    CopelText.bodySemiBoldSm(
+                    const SizedBox(width: FieldSpacings.spacing2xs),
+                    FieldText.bodySemiBoldSm(
                       text: HomeStrings.assetIdentificationLabel(name),
                       context: context,
                       color: colors.textPrimary,
                     ),
                   ],
                 ),
-                const SizedBox(height: CopelSpacings.spacing2xs),
+                const SizedBox(height: FieldSpacings.spacing2xs),
                 Row(
                   children: [
                     Icon(
                       Icons.hub,
-                      size: CopelSizes.sizeXs,
+                      size: FieldSizes.sizeXs,
                       color: colors.textTertiary,
                     ),
-                    const SizedBox(width: CopelSpacings.spacing2xs),
-                    CopelText.bodyRegularSm(
+                    const SizedBox(width: FieldSpacings.spacing2xs),
+                    FieldText.bodyRegularSm(
                       text: HomeStrings.nodeIdentifierLabel(nodeAssetId),
                       context: context,
                       color: colors.textSecondary,
                     ),
                   ],
                 ),
-                const SizedBox(height: CopelSpacings.spacing2xs),
+                const SizedBox(height: FieldSpacings.spacing2xs),
                 Row(
                   children: [
                     Icon(
                       Icons.map,
-                      size: CopelSizes.sizeXs,
+                      size: FieldSizes.sizeXs,
                       color: colors.textTertiary,
                     ),
-                    const SizedBox(width: CopelSpacings.spacing2xs),
-                    CopelText.bodyRegularSm(
+                    const SizedBox(width: FieldSpacings.spacing2xs),
+                    FieldText.bodyRegularSm(
                       text: HomeStrings.coordinatesLabel(
                         lat.toStringAsFixed(5),
                         lng.toStringAsFixed(5),
@@ -164,10 +164,10 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
             ),
           ),
           if (onNavigate != null) ...[
-            const SizedBox(height: CopelSpacings.spacingSm),
+            const SizedBox(height: FieldSpacings.spacingSm),
             SizedBox(
               width: double.infinity,
-              child: CopelButtons.primary(
+              child: FieldButtons.primary(
                 label: HomeStrings.startNavigation,
                 onPressed: () {
                   Navigator.of(context).pop();
@@ -176,7 +176,7 @@ class CapacitorDetailsBottomSheet extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: CopelSpacings.spacingMd),
+          const SizedBox(height: FieldSpacings.spacingMd),
         ],
       ),
     );

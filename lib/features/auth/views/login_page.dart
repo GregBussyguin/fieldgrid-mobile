@@ -6,7 +6,7 @@ import 'package:fieldgrid_mobile/features/auth/presentation/widgets/adaptative_l
 import 'package:fieldgrid_mobile/features/home/data/models/user_model.dart';
 import 'package:fieldgrid_mobile/features/auth/presentation/viewmodels/login_viewmodel.dart';
 import 'package:go_router/go_router.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 
 final obscurePasswordProvider = StateProvider<bool>((ref) => true);
 
@@ -24,7 +24,7 @@ class LoginPage extends ConsumerWidget {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(error.toString().replaceAll('Exception: ', '')),
-              backgroundColor: context.copelColors.borderError,
+              backgroundColor: context.fieldColors.borderError,
               behavior: SnackBarBehavior.floating,
             ),
           );
@@ -34,7 +34,7 @@ class LoginPage extends ConsumerWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: const Text('Bem-vindo!'),
-                backgroundColor: context.copelColors.borderSuccess,
+                backgroundColor: context.fieldColors.borderSuccess,
               ),
             );
             context.go('/home');
@@ -44,7 +44,7 @@ class LoginPage extends ConsumerWidget {
     });
 
     return Scaffold(
-      backgroundColor: context.copelColors.pageSurface,
+      backgroundColor: context.fieldColors.pageSurface,
       body: AdaptativeLayout(
         mobile: const Center(child: _LoginFormWidget()),
         tablet: const Center(child: _LoginFormWidget()),
@@ -53,23 +53,23 @@ class LoginPage extends ConsumerWidget {
             Expanded(
               flex: 1,
               child: Container(
-                color: context.copelColors.primaryAction,
+                color: context.fieldColors.primaryAction,
                 child: Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      CopelIconsSvg.copelLogo(
+                      FieldIconsSvg.fieldLogo(
                         color: Colors.white,
-                        size: CopelSizes.size7xl,
+                        size: FieldSizes.size7xl,
                       ),
-                      const SizedBox(height: CopelSpacings.spacingXl),
-                      CopelText.headlineLg(
+                      const SizedBox(height: FieldSpacings.spacingXl),
+                      FieldText.headlineLg(
                         text: 'FieldGrid Mobile',
                         context: context,
                         color: Colors.white,
                       ),
-                      const SizedBox(height: CopelSpacings.spacingXs),
-                      CopelText.bodyRegularMd(
+                      const SizedBox(height: FieldSpacings.spacingXs),
+                      FieldText.bodyRegularMd(
                         text: 'Gestão Inteligente de Ativos e Redes de Campo',
                         context: context,
                         color: Colors.white.withValues(alpha: 0.8),
@@ -139,8 +139,8 @@ class _LoginFormWidgetState extends ConsumerState<_LoginFormWidget> {
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
-        vertical: CopelSpacings.spacingXl,
-        horizontal: CopelSpacings.spacing6xl,
+        vertical: FieldSpacings.spacingXl,
+        horizontal: FieldSpacings.spacing6xl,
       ),
       child: Container(
         constraints: const BoxConstraints(maxWidth: 672),
@@ -152,91 +152,91 @@ class _LoginFormWidgetState extends ConsumerState<_LoginFormWidget> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                CopelIconsSvg.copelLogo(
-                  color: context.copelColors.primaryAction,
-                  size: CopelSizes.size3xl,
+                FieldIconsSvg.fieldLogo(
+                  color: context.fieldColors.primaryAction,
+                  size: FieldSizes.size3xl,
                 ),
-                const SizedBox(width: CopelSpacings.spacingSm),
-                CopelText.headlineLg(
+                const SizedBox(width: FieldSpacings.spacingSm),
+                FieldText.headlineLg(
                   text: 'FieldGrid Mobile',
                   context: context,
-                  color: context.copelColors.textPrimary,
+                  color: context.fieldColors.textPrimary,
                 ),
               ],
             ),
-            const SizedBox(height: CopelSpacings.spacingMd),
-            CopelText.headlineLg(
+            const SizedBox(height: FieldSpacings.spacingMd),
+            FieldText.headlineLg(
               text: 'Login',
               context: context,
-              color: context.copelColors.textPrimary,
+              color: context.fieldColors.textPrimary,
             ),
-            const SizedBox(height: CopelSpacings.spacingLg),
+            const SizedBox(height: FieldSpacings.spacingLg),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CopelText.bodyBoldMd(
+                FieldText.bodyBoldMd(
                   text: 'Equipe',
                   context: context,
-                  color: context.copelColors.textPrimary,
+                  color: context.fieldColors.textPrimary,
                 ),
-                const SizedBox(height: CopelSpacings.spacingXs),
+                const SizedBox(height: FieldSpacings.spacingXs),
                 TextField(
                   controller: _usernameController,
                   decoration: InputDecoration(
                     hintText: 'Digite o código da sua equipe',
                     filled: true,
                     hintStyle: TextStyle(
-                      color: context.copelColors.textTertiary,
+                      color: context.fieldColors.textTertiary,
                     ),
                     fillColor: Colors.white,
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: CopelSpacings.spacingSm,
-                      vertical: CopelSpacings.spacingSm,
+                      horizontal: FieldSpacings.spacingSm,
+                      vertical: FieldSpacings.spacingSm,
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(
-                        CopelBorderRadius.borderRadius2xs,
+                        FieldBorderRadius.borderRadius2xs,
                       ),
                       borderSide: BorderSide(
-                        color: context.copelColors.borderNeutral,
-                        width: CopelSpacings.spacing3xs,
+                        color: context.fieldColors.borderNeutral,
+                        width: FieldSpacings.spacing3xs,
                       ),
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: CopelSpacings.spacingMd),
+            const SizedBox(height: FieldSpacings.spacingMd),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CopelText.bodyBoldMd(
+                FieldText.bodyBoldMd(
                   text: 'Senha',
                   context: context,
-                  color: context.copelColors.textPrimary,
+                  color: context.fieldColors.textPrimary,
                 ),
-                const SizedBox(height: CopelSpacings.spacingXs),
+                const SizedBox(height: FieldSpacings.spacingXs),
                 TextField(
                   controller: _senhaController,
                   obscureText: obscurePassword,
                   decoration: InputDecoration(
                     hintText: 'Digite a senha da equipe',
                     hintStyle: TextStyle(
-                      color: context.copelColors.textTertiary,
+                      color: context.fieldColors.textTertiary,
                     ),
                     filled: true,
                     fillColor: Colors.white,
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: CopelSpacings.spacingSm,
-                      vertical: CopelSpacings.spacingSm,
+                      horizontal: FieldSpacings.spacingSm,
+                      vertical: FieldSpacings.spacingSm,
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
                         obscurePassword
                             ? Icons.visibility_off
                             : Icons.visibility,
-                        color: context.copelColors.textTertiary,
-                        size: CopelSizes.sizeMd,
+                        color: context.fieldColors.textTertiary,
+                        size: FieldSizes.sizeMd,
                       ),
                       onPressed: () {
                         ref.read(obscurePasswordProvider.notifier).state =
@@ -245,36 +245,36 @@ class _LoginFormWidgetState extends ConsumerState<_LoginFormWidget> {
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(
-                        CopelBorderRadius.borderRadius2xs,
+                        FieldBorderRadius.borderRadius2xs,
                       ),
                       borderSide: BorderSide(
-                        color: context.copelColors.borderNeutral,
-                        width: CopelSpacings.spacing3xs,
+                        color: context.fieldColors.borderNeutral,
+                        width: FieldSpacings.spacing3xs,
                       ),
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: CopelSpacings.spacingXl),
+            const SizedBox(height: FieldSpacings.spacingXl),
             ElevatedButton(
               onPressed: isLoading ? null : _handleLogin,
               style: ElevatedButton.styleFrom(
-                minimumSize: Size.fromHeight(CopelSpacings.spacing4xl),
-                backgroundColor: context.copelColors.primaryAction,
+                minimumSize: Size.fromHeight(FieldSpacings.spacing4xl),
+                backgroundColor: context.fieldColors.primaryAction,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
-                    CopelBorderRadius.borderRadius2xs,
+                    FieldBorderRadius.borderRadius2xs,
                   ),
                 ),
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: CopelSpacings.spacingSm,
-                  vertical: CopelSpacings.spacingSm,
+                  horizontal: FieldSpacings.spacingSm,
+                  vertical: FieldSpacings.spacingSm,
                 ),
-                child: isLoading ? CopelSpinner.small() : const Text('Entrar'),
+                child: isLoading ? FieldSpinner.small() : const Text('Entrar'),
               ),
             ),
           ],

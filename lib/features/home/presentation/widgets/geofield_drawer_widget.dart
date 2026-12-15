@@ -10,25 +10,25 @@ class GeofieldDrawerWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     return GeofieldDrawer(
       headerTitle: HomeStrings.drawerHeaderTitle,
       headerSubtitle: HomeStrings.drawerHeaderSubtitle,
       items: [
         GeofieldDrawerItem(
-          icon: CopelIconsSvg.pranchetaRelatorio(color: colors.primaryAction),
+          icon: FieldIconsSvg.pranchetaRelatorio(color: colors.primaryAction),
           title: HomeStrings.drawerItemPbo,
           subItems: [
             GeofieldDrawerItem(
-              icon: CopelIconsSvg.loopRefresh(color: colors.primaryAction),
+              icon: FieldIconsSvg.loopRefresh(color: colors.primaryAction),
               title: 'A',
               onTap: () {
                 Navigator.pop(context);
               },
             ),
             GeofieldDrawerItem(
-              icon: CopelIconsSvg.caminhaoServicoTecnico(
+              icon: FieldIconsSvg.caminhaoServicoTecnico(
                 color: colors.primaryAction,
               ),
               title: 'B',
@@ -37,7 +37,7 @@ class GeofieldDrawerWidget extends ConsumerWidget {
               },
             ),
             GeofieldDrawerItem(
-              icon: CopelIconsSvg.checkOkCirculo(color: colors.primaryAction),
+              icon: FieldIconsSvg.checkOkCirculo(color: colors.primaryAction),
               title: 'C',
               onTap: () {
                 Navigator.pop(context);
@@ -47,13 +47,13 @@ class GeofieldDrawerWidget extends ConsumerWidget {
         ),
 
         GeofieldDrawerItem(
-          icon: CopelIconsSvg.toolFerramentaFixConsertarReparo(
+          icon: FieldIconsSvg.toolFerramentaFixConsertarReparo(
             color: colors.primaryAction,
           ),
           title: HomeStrings.drawerItemNvt,
           subItems: [
             GeofieldDrawerItem(
-              icon: CopelIconsSvg.alvoObjetivoDardo(
+              icon: FieldIconsSvg.alvoObjetivoDardo(
                 color: colors.primaryAction,
               ),
               title: 'A',
@@ -62,7 +62,7 @@ class GeofieldDrawerWidget extends ConsumerWidget {
               },
             ),
             GeofieldDrawerItem(
-              icon: CopelIconsSvg.posteLuzIluminacaoPublica(
+              icon: FieldIconsSvg.posteLuzIluminacaoPublica(
                 color: colors.primaryAction,
               ),
               title: 'B',
@@ -74,7 +74,7 @@ class GeofieldDrawerWidget extends ConsumerWidget {
         ),
 
         GeofieldDrawerItem(
-          icon: CopelIconsSvg.loopRefresh(color: colors.primaryAction),
+          icon: FieldIconsSvg.loopRefresh(color: colors.primaryAction),
           title: HomeStrings.drawerItemPcm,
           onTap: () {
             Navigator.pop(context);
@@ -82,7 +82,7 @@ class GeofieldDrawerWidget extends ConsumerWidget {
         ),
 
         GeofieldDrawerItem(
-          icon: CopelIconsSvg.configuracoesCog(
+          icon: FieldIconsSvg.configuracoesCog(
             color: colors.iconNeutralSecondary,
           ),
           title: HomeStrings.drawerItemSettings,
@@ -93,7 +93,7 @@ class GeofieldDrawerWidget extends ConsumerWidget {
       ],
       footerItems: [
         GeofieldDrawerItem(
-          icon: CopelIconsSvg.logoutSair(color: colors.negativePrimary),
+          icon: FieldIconsSvg.logoutSair(color: colors.negativePrimary),
           title: HomeStrings.drawerItemLeaveTeam,
           textColor: colors.negativePrimary,
           onTap: () async {

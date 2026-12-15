@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:fieldgrid_mobile/features/home/domain/entities/route_details_entity.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/helpers/route_formatting_utils.dart';
 
@@ -20,7 +20,7 @@ class GeofieldRoutePreviewPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final copelColors = context.copelColors;
+    final fieldColors = context.fieldColors;
     final formattedTime = RouteFormattingUtils.formatDuration(
       routeDetails.totalDurationSeconds,
     );
@@ -30,16 +30,16 @@ class GeofieldRoutePreviewPanel extends StatelessWidget {
 
     return Container(
       margin: const EdgeInsets.fromLTRB(
-        CopelSpacings.spacingMd,
+        FieldSpacings.spacingMd,
         0,
-        CopelSpacings.spacingMd,
-        CopelSpacings.spacingLg,
+        FieldSpacings.spacingMd,
+        FieldSpacings.spacingLg,
       ),
       padding: const EdgeInsets.fromLTRB(
-        CopelSpacings.spacingLg,
-        CopelSpacings.spacingXs,
-        CopelSpacings.spacingLg,
-        CopelSpacings.spacingMd,
+        FieldSpacings.spacingLg,
+        FieldSpacings.spacingXs,
+        FieldSpacings.spacingLg,
+        FieldSpacings.spacingMd,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -61,10 +61,10 @@ class GeofieldRoutePreviewPanel extends StatelessWidget {
             child: Container(
               width: 36,
               height: 4,
-              margin: const EdgeInsets.only(bottom: CopelSpacings.spacingSm),
+              margin: const EdgeInsets.only(bottom: FieldSpacings.spacingSm),
               decoration: BoxDecoration(
-                color: copelColors.borderLight,
-                borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusSm),
+                color: fieldColors.borderLight,
+                borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusSm),
               ),
             ),
           ),
@@ -74,23 +74,23 @@ class GeofieldRoutePreviewPanel extends StatelessWidget {
             children: [
               Icon(
                 Icons.place_rounded,
-                color: copelColors.primaryAction,
+                color: fieldColors.primaryAction,
                 size: 20,
               ),
-              const SizedBox(width: CopelSpacings.spacingXs),
+              const SizedBox(width: FieldSpacings.spacingXs),
               Expanded(
-                child: CopelText.bodyBoldMd(
+                child: FieldText.bodyBoldMd(
                   text: destinationTitle.isNotEmpty
                       ? destinationTitle
                       : 'Rota para o Ativo',
                   context: context,
-                  color: copelColors.textPrimary,
+                  color: fieldColors.textPrimary,
                 ),
               ),
             ],
           ),
 
-          const SizedBox(height: CopelSpacings.spacingSm),
+          const SizedBox(height: FieldSpacings.spacingSm),
 
           // Métricas em Colunas (Tempo Aprox. e Distância Total)
           Row(
@@ -100,15 +100,15 @@ class GeofieldRoutePreviewPanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CopelText.bodyBoldLg(
+                    FieldText.bodyBoldLg(
                       text: formattedTime,
                       context: context,
-                      color: copelColors.textPrimary,
+                      color: fieldColors.textPrimary,
                     ),
-                    CopelText.bodyRegularSm(
+                    FieldText.bodyRegularSm(
                       text: 'Tempo Aprox.',
                       context: context,
-                      color: copelColors.textSecondary,
+                      color: fieldColors.textSecondary,
                     ),
                   ],
                 ),
@@ -117,15 +117,15 @@ class GeofieldRoutePreviewPanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CopelText.bodyBoldLg(
+                    FieldText.bodyBoldLg(
                       text: formattedDistance,
                       context: context,
-                      color: copelColors.textPrimary,
+                      color: fieldColors.textPrimary,
                     ),
-                    CopelText.bodyRegularSm(
+                    FieldText.bodyRegularSm(
                       text: 'Distância Total',
                       context: context,
-                      color: copelColors.textSecondary,
+                      color: fieldColors.textSecondary,
                     ),
                   ],
                 ),
@@ -133,12 +133,12 @@ class GeofieldRoutePreviewPanel extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: CopelSpacings.spacingSm),
-          Divider(height: 1, color: copelColors.borderLight),
-          const SizedBox(height: CopelSpacings.spacingXs),
+          const SizedBox(height: FieldSpacings.spacingSm),
+          Divider(height: 1, color: fieldColors.borderLight),
+          const SizedBox(height: FieldSpacings.spacingXs),
           SizedBox(
             width: double.infinity,
-            child: CopelButtons.primary(
+            child: FieldButtons.primary(
               label: 'Iniciar navegação',
               onPressed: onStartNavigation,
             ),

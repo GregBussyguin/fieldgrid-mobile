@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:fieldgrid_mobile/features/home/data/models/uc_curitiba_model.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/constants/home_strings.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/helpers/home_bottom_sheets_extension.dart';
@@ -18,7 +18,7 @@ class UcDetailsBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
     final bool isBuilding = ucs.length > 1;
 
     final String firstUc = ucs.first.isnUc;
@@ -26,8 +26,8 @@ class UcDetailsBottomSheet extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: CopelSpacings.spacingMd,
-        vertical: CopelSpacings.spacingSm,
+        horizontal: FieldSpacings.spacingMd,
+        vertical: FieldSpacings.spacingSm,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -38,21 +38,21 @@ class UcDetailsBottomSheet extends StatelessWidget {
               Icon(
                 isBuilding ? Icons.apartment : Icons.location_on,
                 color: colors.primaryAction,
-                size: CopelSizes.sizeLg,
+                size: FieldSizes.sizeLg,
               ),
-              const SizedBox(width: CopelSpacings.spacingSm),
+              const SizedBox(width: FieldSpacings.spacingSm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CopelText.bodyBoldMd(
+                    FieldText.bodyBoldMd(
                       text: isBuilding
                           ? HomeStrings.buildingWithUcs(ucs.length)
                           : HomeStrings.ucLabel(firstUc),
                       context: context,
                       color: colors.textPrimary,
                     ),
-                    CopelText.bodyRegularSm(
+                    FieldText.bodyRegularSm(
                       text: isBuilding
                           ? HomeStrings.ucRange(firstUc, lastUc)
                           : 'Tipo: ${ucs.first.tipo ?? HomeStrings.notInformed} | Regional: ${ucs.first.regional ?? HomeStrings.notAvailable}',
@@ -64,16 +64,16 @@ class UcDetailsBottomSheet extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: CopelSpacings.spacingMd),
+          const SizedBox(height: FieldSpacings.spacingMd),
           const Divider(),
-          const SizedBox(height: CopelSpacings.spacingXs),
+          const SizedBox(height: FieldSpacings.spacingXs),
           ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 280),
             child: ListView.separated(
               shrinkWrap: true,
               itemCount: ucs.length,
               separatorBuilder: (_, __) =>
-                  const SizedBox(height: CopelSpacings.spacingXs),
+                  const SizedBox(height: FieldSpacings.spacingXs),
               itemBuilder: (context, index) {
                 final uc = ucs[index];
                 final bool isSearched =
@@ -82,18 +82,18 @@ class UcDetailsBottomSheet extends StatelessWidget {
                         uc.codLocal == searchedUcNumber);
 
                 final cardWidget = Container(
-                  padding: const EdgeInsets.all(CopelSpacings.spacingSm),
+                  padding: const EdgeInsets.all(FieldSpacings.spacingSm),
                   decoration: BoxDecoration(
                     color: isSearched
                         ? colors.primaryAction.withValues(alpha: 0.12)
-                        : context.copelColors.lightBrandSurface,
+                        : context.fieldColors.lightBrandSurface,
                     borderRadius: BorderRadius.circular(
-                      CopelBorderRadius.borderRadius2xs,
+                      FieldBorderRadius.borderRadius2xs,
                     ),
                     border: isSearched
                         ? Border.all(
                             color: colors.primaryAction,
-                            width: CopelSpacings.spacing3xs,
+                            width: FieldSpacings.spacing3xs,
                           )
                         : Border.all(color: colors.borderLight),
                   ),
@@ -105,22 +105,22 @@ class UcDetailsBottomSheet extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              CopelText.bodySemiBoldSm(
+                              FieldText.bodySemiBoldSm(
                                 text: HomeStrings.ucLabel(uc.isnUc),
                                 context: context,
                                 color: colors.textPrimary,
                               ),
                               if (isSearched) ...[
-                                const SizedBox(width: CopelSpacings.spacingXs),
+                                const SizedBox(width: FieldSpacings.spacingXs),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: CopelSpacings.spacing2xs,
-                                    vertical: CopelSpacings.spacing3xs,
+                                    horizontal: FieldSpacings.spacing2xs,
+                                    vertical: FieldSpacings.spacing3xs,
                                   ),
                                   decoration: BoxDecoration(
                                     color: colors.primaryAction,
                                     borderRadius: BorderRadius.circular(
-                                      CopelBorderRadius.borderRadius2xs,
+                                      FieldBorderRadius.borderRadius2xs,
                                     ),
                                   ),
                                   child: Row(
@@ -128,13 +128,13 @@ class UcDetailsBottomSheet extends StatelessWidget {
                                     children: [
                                       Icon(
                                         Icons.stars,
-                                        size: CopelSizes.size2xs,
+                                        size: FieldSizes.size2xs,
                                         color: colors.pageSurface,
                                       ),
                                       const SizedBox(
-                                        width: CopelSpacings.spacing3xs,
+                                        width: FieldSpacings.spacing3xs,
                                       ),
-                                      CopelText.bodyRegularSm(
+                                      FieldText.bodyRegularSm(
                                         text: HomeStrings.searchedBadge,
                                         context: context,
                                         color: colors.pageSurface,
@@ -151,47 +151,47 @@ class UcDetailsBottomSheet extends StatelessWidget {
                               if (uc.tipo != null)
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: CopelSpacings.spacingXs,
-                                    vertical: CopelSpacings.spacing2xs,
+                                    horizontal: FieldSpacings.spacingXs,
+                                    vertical: FieldSpacings.spacing2xs,
                                   ),
                                   decoration: BoxDecoration(
                                     color: colors.primaryAction.withValues(
                                       alpha: 0.1,
                                     ),
                                     borderRadius: BorderRadius.circular(
-                                      CopelBorderRadius.borderRadius2xs,
+                                      FieldBorderRadius.borderRadius2xs,
                                     ),
                                   ),
-                                  child: CopelText.bodyRegularSm(
+                                  child: FieldText.bodyRegularSm(
                                     text: uc.tipo!,
                                     context: context,
                                     color: colors.primaryAction,
                                   ),
                                 ),
                               if (isBuilding) ...[
-                                const SizedBox(width: CopelSpacings.spacingXs),
+                                const SizedBox(width: FieldSpacings.spacingXs),
                                 Icon(
                                   Icons.chevron_right_rounded,
                                   color: colors.textTertiary,
-                                  size: CopelSizes.sizeSm,
+                                  size: FieldSizes.sizeSm,
                                 ),
                               ],
                             ],
                           ),
                         ],
                       ),
-                      const SizedBox(height: CopelSpacings.spacing2xs),
+                      const SizedBox(height: FieldSpacings.spacing2xs),
                       if (uc.nomeCliente != null && uc.nomeCliente!.isNotEmpty) ...[
                         Row(
                           children: [
                             Icon(
                               Icons.person_outline_rounded,
-                              size: CopelSizes.sizeXs,
+                              size: FieldSizes.sizeXs,
                               color: colors.primaryAction,
                             ),
-                            const SizedBox(width: CopelSpacings.spacing2xs),
+                            const SizedBox(width: FieldSpacings.spacing2xs),
                             Expanded(
-                              child: CopelText.bodySemiBoldSm(
+                              child: FieldText.bodySemiBoldSm(
                                 text: uc.nomeCliente!,
                                 context: context,
                                 color: colors.textPrimary,
@@ -199,25 +199,25 @@ class UcDetailsBottomSheet extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(height: CopelSpacings.spacing3xs),
+                        const SizedBox(height: FieldSpacings.spacing3xs),
                       ],
                       if (uc.cpfCnpj != null && uc.cpfCnpj!.isNotEmpty) ...[
                         Row(
                           children: [
                             Icon(
                               Icons.badge_outlined,
-                              size: CopelSizes.sizeXs,
+                              size: FieldSizes.sizeXs,
                               color: colors.textTertiary,
                             ),
-                            const SizedBox(width: CopelSpacings.spacing2xs),
-                            CopelText.bodyRegularSm(
+                            const SizedBox(width: FieldSpacings.spacing2xs),
+                            FieldText.bodyRegularSm(
                               text: 'CPF/CNPJ: ${uc.cpfCnpj}',
                               context: context,
                               color: colors.textSecondary,
                             ),
                           ],
                         ),
-                        const SizedBox(height: CopelSpacings.spacing3xs),
+                        const SizedBox(height: FieldSpacings.spacing3xs),
                       ],
                       if (uc.endereco != null && uc.endereco!.isNotEmpty) ...[
                         Row(
@@ -225,12 +225,12 @@ class UcDetailsBottomSheet extends StatelessWidget {
                           children: [
                             Icon(
                               Icons.location_on_outlined,
-                              size: CopelSizes.sizeXs,
+                              size: FieldSizes.sizeXs,
                               color: colors.textTertiary,
                             ),
-                            const SizedBox(width: CopelSpacings.spacing2xs),
+                            const SizedBox(width: FieldSpacings.spacing2xs),
                             Expanded(
-                              child: CopelText.bodyRegularSm(
+                              child: FieldText.bodyRegularSm(
                                 text: '${uc.endereco}${uc.bairro != null && uc.bairro!.isNotEmpty ? " - ${uc.bairro}" : ""}',
                                 context: context,
                                 color: colors.textSecondary,
@@ -238,19 +238,19 @@ class UcDetailsBottomSheet extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(height: CopelSpacings.spacing3xs),
+                        const SizedBox(height: FieldSpacings.spacing3xs),
                       ],
                       if (uc.codLocal != null && uc.codLocal!.isNotEmpty) ...[
                         Row(
                           children: [
                             Icon(
                               Icons.alt_route,
-                              size: CopelSizes.sizeXs,
+                              size: FieldSizes.sizeXs,
                               color: colors.textTertiary,
                             ),
-                            const SizedBox(width: CopelSpacings.spacing2xs),
+                            const SizedBox(width: FieldSpacings.spacing2xs),
                             Expanded(
-                              child: CopelText.bodyRegularSm(
+                              child: FieldText.bodyRegularSm(
                                 text:
                                     'Circuito / Cód. Local: ${uc.codLocal}${uc.regional != null ? " | Regional: ${uc.regional}" : ""}',
                                 context: context,
@@ -259,17 +259,17 @@ class UcDetailsBottomSheet extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(height: CopelSpacings.spacing3xs),
+                        const SizedBox(height: FieldSpacings.spacing3xs),
                       ],
                       Row(
                         children: [
                           Icon(
                             Icons.map,
-                            size: CopelSizes.sizeXs,
+                            size: FieldSizes.sizeXs,
                             color: colors.textTertiary,
                           ),
-                          const SizedBox(width: CopelSpacings.spacing2xs),
-                          CopelText.bodyRegularSm(
+                          const SizedBox(width: FieldSpacings.spacing2xs),
+                          FieldText.bodyRegularSm(
                             text: HomeStrings.coordinatesLabel(
                               uc.latitude.toStringAsFixed(5),
                               uc.longitude.toStringAsFixed(5),
@@ -279,8 +279,8 @@ class UcDetailsBottomSheet extends StatelessWidget {
                           ),
                           if (uc.regional != null &&
                               uc.regional!.isNotEmpty) ...[
-                            const SizedBox(width: CopelSpacings.spacingSm),
-                            CopelText.bodyRegularSm(
+                            const SizedBox(width: FieldSpacings.spacingSm),
+                            FieldText.bodyRegularSm(
                               text: '• Regional: ${uc.regional}',
                               context: context,
                               color: colors.textTertiary,
@@ -305,7 +305,7 @@ class UcDetailsBottomSheet extends StatelessWidget {
                     );
                   },
                   borderRadius: BorderRadius.circular(
-                    CopelBorderRadius.borderRadius2xs,
+                    FieldBorderRadius.borderRadius2xs,
                   ),
                   child: cardWidget,
                 );
@@ -313,10 +313,10 @@ class UcDetailsBottomSheet extends StatelessWidget {
             ),
           ),
           if (onNavigate != null) ...[
-            const SizedBox(height: CopelSpacings.spacingSm),
+            const SizedBox(height: FieldSpacings.spacingSm),
             SizedBox(
               width: double.infinity,
-              child: CopelButtons.primary(
+              child: FieldButtons.primary(
                 label: HomeStrings.startNavigation,
                 onPressed: () {
                   Navigator.of(context).pop();
@@ -325,7 +325,7 @@ class UcDetailsBottomSheet extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: CopelSpacings.spacingMd),
+          const SizedBox(height: FieldSpacings.spacingMd),
         ],
       ),
     );

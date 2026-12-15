@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:fieldgrid_mobile/features/home/data/models/chave_model.dart';
 import 'package:fieldgrid_mobile/features/home/presentation/constants/home_strings.dart';
 
@@ -15,12 +15,12 @@ class ChaveDetailsBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: CopelSpacings.spacingMd,
-        vertical: CopelSpacings.spacingSm,
+        horizontal: FieldSpacings.spacingMd,
+        vertical: FieldSpacings.spacingSm,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -31,19 +31,19 @@ class ChaveDetailsBottomSheet extends StatelessWidget {
               Icon(
                 Icons.alt_route,
                 color: colors.primaryAction,
-                size: CopelSizes.sizeLg,
+                size: FieldSizes.sizeLg,
               ),
-              const SizedBox(width: CopelSpacings.spacingSm),
+              const SizedBox(width: FieldSpacings.spacingSm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CopelText.bodyBoldMd(
+                    FieldText.bodyBoldMd(
                       text: chave.nome.isNotEmpty ? chave.nome : 'Chave ${chave.cod}',
                       context: context,
                       color: colors.textPrimary,
                     ),
-                    CopelText.bodyRegularSm(
+                    FieldText.bodyRegularSm(
                       text: 'Tipo: ${chave.chave.isNotEmpty ? chave.chave : HomeStrings.notAvailable} | Cód: ${chave.cod.isNotEmpty ? chave.cod : HomeStrings.notAvailable}',
                       context: context,
                       color: colors.textTertiary,
@@ -54,15 +54,15 @@ class ChaveDetailsBottomSheet extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: CopelSpacings.spacingMd),
+          const SizedBox(height: FieldSpacings.spacingMd),
           const Divider(),
-          const SizedBox(height: CopelSpacings.spacingXs),
+          const SizedBox(height: FieldSpacings.spacingXs),
 
           Container(
-            padding: const EdgeInsets.all(CopelSpacings.spacingSm),
+            padding: const EdgeInsets.all(FieldSpacings.spacingSm),
             decoration: BoxDecoration(
-              color: context.copelColors.lightBrandSurface,
-              borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadius2xs),
+              color: context.fieldColors.lightBrandSurface,
+              borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadius2xs),
               border: Border.all(color: colors.borderLight),
             ),
             child: Column(
@@ -74,7 +74,7 @@ class ChaveDetailsBottomSheet extends StatelessWidget {
                   icon: Icons.fingerprint,
                 ),
                 if (chave.cod.isNotEmpty) ...[
-                  const SizedBox(height: CopelSpacings.spacing2xs),
+                  const SizedBox(height: FieldSpacings.spacing2xs),
                   _DetailRow(
                     label: HomeStrings.detailCode,
                     value: chave.cod,
@@ -82,14 +82,14 @@ class ChaveDetailsBottomSheet extends StatelessWidget {
                   ),
                 ],
                 if (chave.chave.isNotEmpty) ...[
-                  const SizedBox(height: CopelSpacings.spacing2xs),
+                  const SizedBox(height: FieldSpacings.spacing2xs),
                   _DetailRow(
                     label: HomeStrings.detailKeyType,
                     value: chave.chave,
                     icon: Icons.tune,
                   ),
                 ],
-                const SizedBox(height: CopelSpacings.spacing2xs),
+                const SizedBox(height: FieldSpacings.spacing2xs),
                 _DetailRow(
                   label: HomeStrings.detailCoordinates,
                   value: '${chave.latitude.toStringAsFixed(6)}, ${chave.longitude.toStringAsFixed(6)}',
@@ -99,10 +99,10 @@ class ChaveDetailsBottomSheet extends StatelessWidget {
             ),
           ),
           if (onNavigate != null) ...[
-            const SizedBox(height: CopelSpacings.spacingSm),
+            const SizedBox(height: FieldSpacings.spacingSm),
             SizedBox(
               width: double.infinity,
-              child: CopelButtons.primary(
+              child: FieldButtons.primary(
                 label: HomeStrings.startNavigation,
                 onPressed: () {
                   Navigator.of(context).pop();
@@ -111,7 +111,7 @@ class ChaveDetailsBottomSheet extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: CopelSpacings.spacingMd),
+          const SizedBox(height: FieldSpacings.spacingMd),
         ],
       ),
     );
@@ -131,18 +131,18 @@ class _DetailRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
     return Row(
       children: [
-        Icon(icon, size: CopelSizes.sizeXs, color: colors.textTertiary),
-        const SizedBox(width: CopelSpacings.spacing2xs),
-        CopelText.bodySemiBoldSm(
+        Icon(icon, size: FieldSizes.sizeXs, color: colors.textTertiary),
+        const SizedBox(width: FieldSpacings.spacing2xs),
+        FieldText.bodySemiBoldSm(
           text: '$label: ',
           context: context,
           color: colors.textSecondary,
         ),
         Expanded(
-          child: CopelText.bodyRegularSm(
+          child: FieldText.bodyRegularSm(
             text: value,
             context: context,
             color: colors.textPrimary,

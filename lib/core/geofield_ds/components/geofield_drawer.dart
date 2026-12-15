@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 
 ///TODO SEE IF EVERYTHING IS DS CONSISTENT
 
@@ -37,7 +37,7 @@ class GeofieldDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     return Drawer(
       backgroundColor: colors.pageSurface,
@@ -47,31 +47,31 @@ class GeofieldDrawer extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: EdgeInsets.only(
-              top: MediaQuery.of(context).padding.top + CopelSpacings.spacingMd,
-              bottom: CopelSpacings.spacingMd,
-              left: CopelSpacings.spacingMd,
-              right: CopelSpacings.spacingMd,
+              top: MediaQuery.of(context).padding.top + FieldSpacings.spacingMd,
+              bottom: FieldSpacings.spacingMd,
+              left: FieldSpacings.spacingMd,
+              right: FieldSpacings.spacingMd,
             ),
             color: colors.primaryAction,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircleAvatar(
-                  radius: CopelSizes.sizeLg,
+                  radius: FieldSizes.sizeLg,
                   backgroundColor: colors.pageSurface,
                   child:
                       headerAvatar ??
-                      CopelIconsSvg.usuarioUser(color: colors.primaryAction),
+                      FieldIconsSvg.usuarioUser(color: colors.primaryAction),
                 ),
-                const SizedBox(height: CopelSpacings.spacingSm),
-                CopelText.bodyBoldLg(
+                const SizedBox(height: FieldSpacings.spacingSm),
+                FieldText.bodyBoldLg(
                   text: headerTitle,
                   context: context,
                   color: Colors.white,
                 ),
                 if (headerSubtitle != null) ...[
-                  const SizedBox(height: CopelSpacings.spacing2xs),
-                  CopelText.bodyRegularSm(
+                  const SizedBox(height: FieldSpacings.spacing2xs),
+                  FieldText.bodyRegularSm(
                     text: headerSubtitle!,
                     context: context,
                     color: Colors.white.withValues(alpha: 0.8),
@@ -85,7 +85,7 @@ class GeofieldDrawer extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(
-                vertical: CopelSpacings.spacingXs,
+                vertical: FieldSpacings.spacingXs,
               ),
               children: items
                   .map((item) => _DrawerItemTile(item: item))
@@ -97,7 +97,7 @@ class GeofieldDrawer extends StatelessWidget {
           if (footerItems != null && footerItems!.isNotEmpty) ...[
             const Divider(),
             ...footerItems!.map((item) => _DrawerItemTile(item: item)),
-            const SizedBox(height: CopelSpacings.spacingMd),
+            const SizedBox(height: FieldSpacings.spacingMd),
           ],
         ],
       ),
@@ -113,17 +113,17 @@ class _DrawerItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.copelColors;
+    final colors = context.fieldColors;
 
     // 🌟 Se o item tem subitens, renderiza um ExpansionTile encadeado
     if (item.subItems != null && item.subItems!.isNotEmpty) {
       return ExpansionTile(
         leading: SizedBox(
-          width: CopelSizes.sizeLg,
-          height: CopelSizes.sizeLg,
+          width: FieldSizes.sizeLg,
+          height: FieldSizes.sizeLg,
           child: item.icon,
         ),
-        title: CopelText.bodyMediumMd(
+        title: FieldText.bodyMediumMd(
           text: item.title,
           context: context,
           color: item.textColor ?? colors.textPrimary,
@@ -141,21 +141,21 @@ class _DrawerItemTile extends StatelessWidget {
     // 🌟 Se é um item final (ou subitem), renderiza um ListTile simples
     return ListTile(
       contentPadding: EdgeInsets.only(
-        left: isSubItem ? CopelSpacings.spacing2xl : CopelSpacings.spacingMd,
-        right: CopelSpacings.spacingMd,
+        left: isSubItem ? FieldSpacings.spacing2xl : FieldSpacings.spacingMd,
+        right: FieldSpacings.spacingMd,
       ),
       leading: SizedBox(
-        width: isSubItem ? CopelSizes.sizeMd : CopelSizes.sizeLg,
-        height: isSubItem ? CopelSizes.sizeMd : CopelSizes.sizeLg,
+        width: isSubItem ? FieldSizes.sizeMd : FieldSizes.sizeLg,
+        height: isSubItem ? FieldSizes.sizeMd : FieldSizes.sizeLg,
         child: item.icon,
       ),
       title: isSubItem
-          ? CopelText.bodyRegularSm(
+          ? FieldText.bodyRegularSm(
               text: item.title,
               context: context,
               color: item.textColor ?? colors.textSecondary,
             )
-          : CopelText.bodyMediumMd(
+          : FieldText.bodyMediumMd(
               text: item.title,
               context: context,
               color: item.textColor ?? colors.textPrimary,

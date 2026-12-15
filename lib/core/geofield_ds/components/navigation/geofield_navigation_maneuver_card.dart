@@ -1,4 +1,4 @@
-import 'package:copel_ds/copel_ds.dart';
+import 'package:field_ds/field_ds.dart';
 import 'package:flutter/material.dart';
 
 /// Componente do Design System para exibição do card de manobra superior
@@ -22,16 +22,16 @@ class GeofieldNavigationManeuverCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final copelColors = context.copelColors;
+    final fieldColors = context.fieldColors;
 
     return Container(
       margin: const EdgeInsets.symmetric(
-        horizontal: CopelSpacings.spacingMd,
-        vertical: CopelSpacings.spacingXs,
+        horizontal: FieldSpacings.spacingMd,
+        vertical: FieldSpacings.spacingXs,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusMd),
+        borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusMd),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.12),
@@ -42,14 +42,14 @@ class GeofieldNavigationManeuverCard extends StatelessWidget {
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusMd),
+        borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusMd),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(CopelBorderRadius.borderRadiusMd),
+          borderRadius: BorderRadius.circular(FieldBorderRadius.borderRadiusMd),
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: CopelSpacings.spacingMd,
-              vertical: CopelSpacings.spacingSm,
+              horizontal: FieldSpacings.spacingMd,
+              vertical: FieldSpacings.spacingSm,
             ),
             child: Row(
               children: [
@@ -58,34 +58,34 @@ class GeofieldNavigationManeuverCard extends StatelessWidget {
                   onTap: onTap,
                   borderRadius: BorderRadius.circular(24),
                   child: Container(
-                    padding: const EdgeInsets.all(CopelSpacings.spacingSm),
+                    padding: const EdgeInsets.all(FieldSpacings.spacingSm),
                     decoration: BoxDecoration(
-                      color: copelColors.primaryAction.withValues(alpha: 0.12),
+                      color: fieldColors.primaryAction.withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       icon,
-                      size: CopelSizes.sizeLg,
-                      color: copelColors.primaryAction,
+                      size: FieldSizes.sizeLg,
+                      color: fieldColors.primaryAction,
                     ),
                   ),
                 ),
-                const SizedBox(width: CopelSpacings.spacingMd),
+                const SizedBox(width: FieldSpacings.spacingMd),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      CopelText.bodyBoldLg(
+                      FieldText.bodyBoldLg(
                         text: instruction,
                         context: context,
-                        color: copelColors.textPrimary,
+                        color: fieldColors.textPrimary,
                       ),
-                      const SizedBox(height: CopelSpacings.spacing2xs),
-                      CopelText.bodyRegularSm(
+                      const SizedBox(height: FieldSpacings.spacing2xs),
+                      FieldText.bodyRegularSm(
                         text: street,
                         context: context,
-                        color: copelColors.textSecondary,
+                        color: fieldColors.textSecondary,
                       ),
                     ],
                   ),
@@ -94,7 +94,7 @@ class GeofieldNavigationManeuverCard extends StatelessWidget {
                   IconButton(
                     icon: Icon(
                       Icons.close_rounded,
-                      color: copelColors.textSecondary,
+                      color: fieldColors.textSecondary,
                     ),
                     tooltip: 'Encerrar navegação',
                     onPressed: onClose,
