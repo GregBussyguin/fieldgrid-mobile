@@ -1,0 +1,62 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  # Garante que o Dart analyzer ignore arquivos gerados/auto-criados
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "lib/generated_plugin_registrant.dart"
+    - "lib/l10n/**"
+    - "lib/gen/**"
+  
+  # Transforma alertas importantes em ERROS para parar o CI/CD (essencial para 9 devs)
+  errors:
+    missing_required_param: error
+    missing_return: error
+    close_sinks: warning # Mude para 'error' se usar muito Streams
+    always_declare_return_types: warning
+    prefer_const_constructors: warning
+    # Evita que TODOs impeçam o build
+    todo: ignore
+
+linter:
+  rules:
+    # Desabilita exigência de documentação de membros públicos
+    public_member_api_docs: false
+
+    # --- Regras adicionais para equipes grandes ---
+    # Evita uso de print() em produção - use debugPrint() ou Logger para melhor controle
+    avoid_print: true
+
+    # Recomenda usar 'final' para variáveis locais que não são reatribuídas, promovendo imutabilidade
+    prefer_final_locals: true
+
+    # Usa aspas simples em vez de aspas duplas para consistência e melhor legibilidade
+    prefer_single_quotes: true
+
+    # Exige vírgulas ao final de listas/argumentos - melhora diffs no Git e facilita adição de novos itens
+    require_trailing_commas: true
+
+    # Mantém linhas com no máximo 80 caracteres para melhor legibilidade em diferentes telas
+    lines_longer_than_80_chars: true
+
+    # Permite classes abstratas com apenas um membro (método ou propriedade)
+    one_member_abstracts: true
+
+    # Exige que apenas objetos do tipo Error sejam lançados como exceções
+    only_throw_errors: true
+
+    # Ordena construtores nomeados antes de outros métodos na classe
+    sort_constructors_first: true
+
+    # Ordena construtores padrão (sem nome) antes dos construtores nomeados
+    sort_unnamed_constructors_first: true
+
+    # Detecta Futures que não são aguardados com 'await', evitando comportamento inesperado
+    unawaited_futures: true
+
+    # Recomenda usar DecoratedBox em vez de Container quando só precisa de decoração
+    use_decorated_box: true
+
+    # Usa setters para modificar propriedades em vez de métodos públicos para melhor encapsulamento
+    use_setters_to_change_properties: true
